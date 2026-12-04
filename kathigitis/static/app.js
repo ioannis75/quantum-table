@@ -61,7 +61,7 @@ function route() {
   $$('nav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + page));
   if (page === 'card') showCard(arg);
   if (page === 'learn' || page === 'home') { renderToday(); renderUnits(); }
-  if (page === 'home') renderCloud();
+  if (page === 'home') { renderCloud(); const f = $('#introFrame'); if (f && !f.src) f.src = f.dataset.src; }
   if (page === 'login') { location.replace('#account'); return; }
   if (page === 'account') showAccount();
   if (page === 'ai') showAI();
@@ -132,6 +132,8 @@ function showCard(id) {
     <div id="idealBars"></div>
     ${(c.facts || []).map((f) => `<p class="note">🔢 ${esc(LANG === 'el' ? f.el : f.en)}</p>`).join('')}
     <p class="honest">${esc(LANG === 'el' || !c.limit_en ? c.limit_el : c.limit_en)}</p>
+    ${(c.references || []).length ? `<p class="note">${T('Βιβλιογραφία', 'References')}: ${c.references.map(esc).join(' · ')}</p>` : ''}
+    ${c.engines.includes('nmr_twin') ? `<p class="note"><a href="https://ioannis75.github.io/bits-to-qubits/" target="_blank" rel="noopener">${T('Περισσότερα για την προσομοίωση NMR (δημόσια σελίδα)', 'More on the NMR simulation (public page)')}</a></p>` : ''}
     ${c.nmr_box && c.id !== 'F01' ? `<p class="honest">${esc(LANG === 'el' ? NMRBOX.el : NMRBOX.en)}</p>` : ''}
     ${c.sdk_check ? `<p class="simonly">${T('Ετικέτα SDK?: δεν τρέχει ακόμα· χρειάζεται χρονισμένες καθυστερήσεις που το SDK ίσως δεν έχει.', 'Label SDK?: does not run yet; it needs timed delays the SDK may not have.')}</p>` : ''}
     ${c.qbook ? `<p class="note">📖 ${esc(LANG === 'el' ? c.qbook.note_el : c.qbook.note_en)} <a href="${esc(c.qbook.url)}" target="_blank" rel="noopener">QBook101 · ${esc(c.qbook.title)}</a> <span class="muted">(QWorld, CC BY 4.0)</span></p>` : ''}
