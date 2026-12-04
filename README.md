@@ -126,3 +126,13 @@ All keys are optional. Without them everything still runs in scripted mode, and 
 [Qraps](https://github.com/SuperStingray/qraps) (Quantum Game Jam 2021), whose dice modes we rebuilt as circuits · [ADAP](https://github.com/Hardalion/agent-delegated-authority) (Apache-2.0) · Qiskit, Qiskit Aer, qiskit-ibm-runtime · FastAPI · Three.js · fal.ai · Oumi · Claude · and CURBy (NIST / CU Boulder), the certified randomness beacon that this project is a playful cousin of.
 
 More: [`docs/TECHNICAL.md`](docs/TECHNICAL.md) · [`HACKATHON.md`](HACKATHON.md) (build log) · [`PITCH.md`](PITCH.md)
+
+## License
+
+© 2026 Ioannis Theodonis (School of Applied Mathematical and Physical Sciences, NTUA).
+
+- **Code** (Python, JavaScript, HTML/CSS, tests, scripts): [MIT](LICENSE).
+- **Documentation and other content** (README, `docs/`, write-ups, figures made for this project): [CC BY 4.0](LICENSE-CONTENT).
+- **Third-party parts keep their own licences.** These include ADAP's policy engine (Apache-2.0, not included; `adap/` holds only our policy and a small caller), Qiskit and Qiskit Aer (Apache-2.0) and Three.js (MIT). Images in `assets/` named `fal_*` were generated with fal.ai.
+
+This repository is declared as background material of NTUA in the Erasmus+ project QUANTUM-LEAP (2026-1-PL01-KA220-HED-000464860).
