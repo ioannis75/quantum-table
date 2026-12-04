@@ -1,0 +1,146 @@
+{
+ "id": "S02",
+ "spec_id": "S02",
+ "title_en": "Energy of the H₂ molecule (VQE)",
+ "title_el": "Ενέργεια του μορίου H₂ (VQE)",
+ "pillar": "simulation",
+ "level": "L3",
+ "mode": "E",
+ "student_asks_en": "Can a quantum computer calculate a molecule's energy?",
+ "student_asks_el": "Μπορεί ένας κβαντικός υπολογιστής να υπολογίσει την ενέργεια ενός μορίου;",
+ "keywords": [
+  "h2",
+  "μόριο υδρογόνου",
+  "hydrogen molecule",
+  "molecule",
+  "μόριο",
+  "vqe",
+  "variational",
+  "βαθμωτό",
+  "ground state",
+  "θεμελιώδης",
+  "energy",
+  "ενέργεια",
+  "χημεία",
+  "chemistry",
+  "hamiltonian",
+  "ansatz"
+ ],
+ "recipe_id": "S02",
+ "params_default": {
+  "R_angstrom": 0.735,
+  "theta": 6.059648,
+  "pauli": {
+   "II": -1.0523732457728598,
+   "IZ": -0.3979374248431793,
+   "XX": 0.18093119978423144,
+   "ZI": -0.3979374248431793,
+   "ZZ": 0.011280104256235185
+  }
+ },
+ "circuit": [
+  {
+   "g": "RY",
+   "q": 0,
+   "theta": 6.059648
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  }
+ ],
+ "variants": {
+  "θ = 6,060 rad · Z (ZI, IZ, ZZ)": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 6.059648
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   }
+  ],
+  "θ = 6,060 rad · X (XX)": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 6.059648
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "H",
+    "q": 1
+   }
+  ],
+  "θ = 6,060 rad · Y (YY)": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 6.059648
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RX",
+    "q": 0,
+    "theta": 1.5707963267948966
+   },
+   {
+    "g": "RX",
+    "q": 1,
+    "theta": 1.5707963267948966
+   }
+  ],
+  "θ = 0 (Hartree–Fock) · Z": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 0.0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   }
+  ]
+ },
+ "expected": "θ = 6,060 rad · Z (ZI, IZ, ZZ): |00⟩ 99%, |11⟩ 1%; θ = 6,060 rad · X (XX): |00⟩ 19%, |01⟩ 31%, |10⟩ 31%, |11⟩ 19%; θ = 6,060 rad · Y (YY): |00⟩ 31%, |01⟩ 19%, |10⟩ 19%, |11⟩ 31%; θ = 0 (Hartree–Fock) · Z: |00⟩ 100%",
+ "facts": [
+  {
+   "el": "Συντελεστές (Ha): II -1,0524, IZ -0,3979, XX 0,1809, ZI -0,3979, ZZ 0,0113. Υπολογίστηκαν από πρώτες αρχές (pyscf, STO-3G) και ελέγχθηκαν με πλήρη CI.",
+   "en": "Coefficients (Ha): II -1.0524, IZ -0.3979, XX 0.1809, ZI -0.3979, ZZ 0.0113. Computed from first principles (pyscf, STO-3G) and checked against full CI."
+  },
+  {
+   "el": "Από τα τρία πειράματα (Z, X, Y) στο θ = 6,060: ⟨ZI⟩ 0,975, ⟨IZ⟩ 0,975, ⟨ZZ⟩ 1,000, ⟨XX⟩ -0,222, ⟨YY⟩ 0,222 → E = -1,85728 Ha· ακριβής -1,85728 Ha.",
+   "en": "From the three runs (Z, X, Y) at θ = 6.060: ⟨ZI⟩ 0.975, ⟨IZ⟩ 0.975, ⟨ZZ⟩ 1.000, ⟨XX⟩ -0.222, ⟨YY⟩ 0.222 → E = -1.85728 Ha; exact -1.85728 Ha."
+  },
+  {
+   "el": "Hartree–Fock (θ = 0): -1,83697 Ha ηλεκτρονική· ολική ενέργεια στο ελάχιστο -1,13731 Ha (πυρηνική άπωση 0,71997 Ha).",
+   "en": "Hartree–Fock (θ = 0): -1.83697 Ha electronic; total energy at the minimum -1.13731 Ha (nuclear repulsion 0.71997 Ha)."
+  }
+ ],
+ "teaches_en": "The variational principle: tune one angle and measure the energy term by term; the minimum is the ground-state energy.",
+ "teaches_el": "Η μεταβολική αρχή: ρυθμίζεις μία γωνία και μετράς την ενέργεια όρο προς όρο· η ελάχιστη τιμή είναι η ενέργεια της θεμελιώδους κατάστασης.",
+ "limit_en": "The smallest possible molecule: classical methods solve it exactly. The Mini screen shows only the diagonal of ρ, so XX and YY need extra runs with a basis change. On the machine the energy will come out a little higher because of noise.",
+ "limit_el": "Το μικρότερο δυνατό μόριο: οι κλασικές μέθοδοι το λύνουν ακριβώς. Η οθόνη του Mini δείχνει μόνο τη διαγώνιο του ρ, γι' αυτό οι όροι XX και YY θέλουν πρόσθετες εκτελέσεις με αλλαγή βάσης. Σε μηχάνημα η ενέργεια θα βγει λίγο ψηλότερη λόγω θορύβου.",
+ "nmr_box": false,
+ "next": "S03",
+ "references": [
+  "Du et al., Phys. Rev. Lett. 104, 030502 (2010)",
+  "arXiv:2407.01000"
+ ]
+}

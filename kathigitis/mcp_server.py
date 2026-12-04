@@ -16,14 +16,14 @@ from engines import circuit as C, nmr_twin
 import relay
 from relay import hw as spinq
 from professor import answer
-from professor.plan import CARDS, plan
+from professor.plan import CARDS, SPEC_MAP, plan
 
 EXPLAIN = relay.front_explain if relay.FRONT else answer.stream_explain
 PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 SERVER = {"name": "kathigitis-nmr-lab", "title": "NTUA two-qubit NMR lab (El Professor)", "version": "1.0"}
 INSTRUCTIONS = (
     "A teaching lab for quantum computing at NTUA: a two-qubit NMR quantum computer (SpinQ Gemini Mini Pro; "
-    "qubit 0 = 1H, qubit 1 = 31P), an ideal simulator, an NMR noise model, and 49 experiment cards with a local "
+    "qubit 0 = 1H, qubit 1 = 31P), an ideal simulator, an NMR noise model, and 68 experiment cards with a local "
     "AI professor. Typical flow: find a card (list_cards / get_card / ask_professor), simulate the circuit, and only "
     "then send it to the real machine (submit_to_nmr, then get_nmr_job). The machine is an ensemble NMR device: "
     "it returns probabilities, not single shots, and entanglement on it is pseudo-pure (see each card's limit). "
@@ -80,6 +80,7 @@ TOOLS = [
 
 def _card_brief(c):
     return {"id": c["id"], "title_en": c["title_en"], "title_el": c["title_el"], "rung": c["rung"], "mode": c["mode"],
+            "mode_label": c.get("mode_label", c["mode"]), "pillar": c.get("pillar"), "spec_ids": c.get("spec_ids", []),
             "engines": c["engines"]}
 
 
@@ -108,7 +109,8 @@ def call(name, a, req: Request, compare):
     if name == "list_cards":
         return [_card_brief(c) for c in CARDS.values() if not a.get("rung") or c["rung"] == a["rung"]]
     if name == "get_card":
-        c = CARDS.get(str(a.get("id", "")).upper())
+        cid = str(a.get("id", "")).upper()
+        c = CARDS.get(cid) or CARDS.get((SPEC_MAP.get(cid) or [""])[0])      # a use-case library ID such as K02 also works
         if not c:
             raise ValueError("no such card; use list_cards")
         return {k: v for k, v in c.items() if k not in ("circuit_svg", "variants_svg")}

@@ -678,6 +678,23 @@ UNITS = [
 MINUTES = {"K": 4, "H": 6, "E": 7, "S": 8}
 
 
+# ---- use-case cards from USE_CASES_2QUBIT.md (cards/usecases.py): extra cards, links from older cards, unit U7
+import usecases as UC  # noqa: E402
+
+_new, _new_choices = UC.build()
+_by = {c["id"]: c for c in _new}
+CARDS.extend(_by[i] for i in UC.ORDER)
+assert set(UC.ORDER) == set(_by), set(UC.ORDER) ^ set(_by)
+CHOICES.update(_new_choices)
+for _cid, (_to, _el, _en) in UC.EXTRA_CHOICES.items():
+    CHOICES[_cid].append((_to, _el, _en))
+for _c in CARDS:
+    _c["spec_ids"] = sorted(s for s, ids in UC.SPEC_MAP.items() if _c["id"] in ids)
+    _c["names"] = list(_c.get("names", [])) + UC.ALIAS_NAMES.get(_c["id"], [])
+    _c.setdefault("mode_label", _c["mode"])
+UNITS.append((UC.UNIT[0], UC.UNIT[1], UC.UNIT[2], UC.ORDER))
+
+
 def _ideal(circ):
     if not circ:
         return None
@@ -739,7 +756,7 @@ def build():
     for uid, _, _, cs in UNITS:
         for n, i in enumerate(cs, 1):
             by[i]["unit"], by[i]["lesson_no"] = uid, n
-    return {"note": "Two-qubit card set, built by cards/build_cards.py from the EEF 2026 paper and the SpinQ portal tour. "
+    return {"nmr_box": {"el": UC.NMR_BOX_EL, "en": UC.NMR_BOX_EN}, "spec_map": UC.SPEC_MAP, "priority": UC.PRIORITY, "note": "Two-qubit card set, built by cards/build_cards.py from the EEF 2026 paper and the SpinQ portal tour. "
                     "Expected values come from the ideal simulator.", "units": [{"id": u, "title_el": a, "title_en": b, "cards": cs, "minutes": sum(by[i]["minutes"] for i in cs)} for u, a, b, cs in UNITS], "cards": out}
 
 
@@ -747,3 +764,13 @@ if __name__ == "__main__":
     data = build()
     (HERE / "cards.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
     print(len(data["cards"]), "cards")
+    out = HERE / "use_cases"           # one file per use-case card, in the library's suggested format
+    out.mkdir(exist_ok=True)
+    for c in data["cards"]:
+        if c["id"] in UC.ORDER:
+            rec = {"id": c["id"], "spec_id": c["spec_id"], "title_en": c["title_en"], "title_el": c["title_el"], "pillar": c["pillar"], "level": c["rung"],
+                   "mode": c.get("mode_label", c["mode"]), "student_asks_en": c["question_en"], "student_asks_el": c["question_el"],
+                   "keywords": c["keywords"], "recipe_id": c["recipe_id"], "params_default": c.get("params_default"), "circuit": c["circuit"],
+                   "variants": c.get("variants"), "expected": c["expected_el"], "facts": c.get("facts", []), "teaches_en": c["teaches_en"], "teaches_el": c["teaches_el"],
+                   "limit_en": c["limit_en"], "limit_el": c["limit_el"], "nmr_box": c["nmr_box"], "next": c["next"], "references": c.get("references", [])}
+            (out / f"{c['id']}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), "utf-8")

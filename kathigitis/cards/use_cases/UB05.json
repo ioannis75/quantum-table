@@ -1,0 +1,105 @@
+{
+ "id": "UB05",
+ "spec_id": "B05",
+ "title_en": "One-qubit tomography: which state did I make?",
+ "title_el": "Τομογραφία ενός qubit: ποια κατάσταση έφτιαξα;",
+ "pillar": "foundations",
+ "level": "L1",
+ "mode": "H",
+ "student_asks_en": "How do I know which state I made?",
+ "student_asks_el": "Πώς ξέρω ποια κατάσταση έφτιαξα;",
+ "keywords": [
+  "tomography",
+  "τομογραφία",
+  "reconstruct",
+  "ανακατασκευή",
+  "which state",
+  "ποια κατάσταση",
+  "density matrix",
+  "πίνακας πυκνότητας",
+  "purity",
+  "καθαρότητα",
+  "measure x y z",
+  "bloch vector",
+  "διάνυσμα bloch",
+  "state estimation"
+ ],
+ "recipe_id": "UB05",
+ "params_default": {
+  "theta": 1.1,
+  "phi": 0.6
+ },
+ "circuit": [
+  {
+   "g": "RY",
+   "q": 0,
+   "theta": 1.1
+  },
+  {
+   "g": "RZ",
+   "q": 0,
+   "theta": 0.6
+  }
+ ],
+ "variants": {
+  "Z": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.1
+   },
+   {
+    "g": "RZ",
+    "q": 0,
+    "theta": 0.6
+   }
+  ],
+  "X": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.1
+   },
+   {
+    "g": "RZ",
+    "q": 0,
+    "theta": 0.6
+   },
+   {
+    "g": "H",
+    "q": 0
+   }
+  ],
+  "Y": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.1
+   },
+   {
+    "g": "RZ",
+    "q": 0,
+    "theta": 0.6
+   },
+   {
+    "g": "RX",
+    "q": 0,
+    "theta": 1.5707963267948966
+   }
+  ]
+ },
+ "expected": "Z: |00⟩ 73%, |10⟩ 27%; X: |00⟩ 87%, |10⟩ 13%; Y: |00⟩ 75%, |10⟩ 25%",
+ "facts": [
+  {
+   "el": "Από τις τρεις εκτελέσεις: ⟨X⟩ = 0,736, ⟨Y⟩ = 0,503, ⟨Z⟩ = 0,454· μήκος βέλους 1,000 (καθαρή κατάσταση = 1). Αναμενόμενο: ⟨X⟩ = sinθ cosφ, ⟨Y⟩ = sinθ sinφ, ⟨Z⟩ = cosθ.",
+   "en": "From the three runs: ⟨X⟩ = 0.736, ⟨Y⟩ = 0.503, ⟨Z⟩ = 0.454; arrow length 1.000 (pure state = 1). Expected: ⟨X⟩ = sinθ cosφ, ⟨Y⟩ = sinθ sinφ, ⟨Z⟩ = cosθ."
+  }
+ ],
+ "teaches_en": "A state is a measured object, not an assumption: measure X, Y and Z and rebuild the Bloch arrow.",
+ "teaches_el": "Μια κατάσταση είναι μετρημένο αντικείμενο, όχι υπόθεση: μετράς X, Y και Z και ανακατασκευάζεις το βέλος Bloch.",
+ "limit_en": "On NMR each reading is an ensemble average (no shots): the error comes from detector noise, pulse errors and field drift. Two qubits need 9 Pauli settings (or the Gemini's 6 readout experiments); the cost is run time per job. Check in Step 0 whether the SDK returns the full ρ.",
+ "limit_el": "Στο NMR κάθε ένδειξη είναι μέσος όρος συνόλου (όχι shots): το σφάλμα προέρχεται από θόρυβο ανίχνευσης, σφάλματα παλμών και μετατόπιση πεδίου. Για δύο qubit χρειάζονται 9 ρυθμίσεις Pauli (ή οι 6 εκτελέσεις του Gemini)· το κόστος είναι ο χρόνος ανά εργασία. Έλεγξε στο Βήμα 0 αν το SDK επιστρέφει ολόκληρο το ρ.",
+ "nmr_box": false,
+ "next": "UE04",
+ "references": []
+}

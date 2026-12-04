@@ -36,7 +36,7 @@ Each has a "Submit" form. Paste the text below. PulseMCP also picks up the offic
 **Name:** NTUA two-qubit NMR quantum lab
 **Short:** Run quantum circuits on a real two-qubit NMR quantum computer, with simulators and an AI professor.
 **Long:**
-A teaching lab at the National Technical University of Athens, open to AI assistants. It has a real two-qubit NMR quantum computer (SpinQ Gemini Mini Pro; ¹H and ³¹P spins), an ideal simulator, a noise model of the machine, and 49 experiment cards from the report «Από τα bits στα qubits», from the first qubit to Bell states, Deutsch, Grover and CHSH. A local AI professor explains each card in Greek or English.
+A teaching lab at the National Technical University of Athens, open to AI assistants. It has a real two-qubit NMR quantum computer (SpinQ Gemini Mini Pro; ¹H and ³¹P spins), an ideal simulator, a noise model of the machine, and 68 experiment cards from the report «Από τα bits στα qubits», from the first qubit to Bell states, Deutsch, Grover and CHSH. A local AI professor explains each card in Greek or English.
 
 The tools let your assistant find an experiment, simulate it, see how far the real machine's noise will move the result, and then queue it on the real machine and compare.
 

@@ -3,3 +3,4 @@ The student asked for a better answer. You are given the CARDS, the instructions
 Improve it: fix anything wrong, explain step by step why, give the expected result and the NMR limit.
 Only from the CARDS; never invent numbers. At most 150 words, plain English, equations only if they help.
 End with one check question and the next experiment (card code).
+Name the rung and the label (H, E, S or SDK?) and the limit; copy an NMR box word for word; use only numbers marked as computed.

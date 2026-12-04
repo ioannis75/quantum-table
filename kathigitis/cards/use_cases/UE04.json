@@ -1,0 +1,112 @@
+{
+ "id": "UE04",
+ "spec_id": "E04",
+ "title_en": "Checking entanglement: fidelity and witness",
+ "title_el": "Έλεγχος σύμπλεξης: πιστότητα και μάρτυρας",
+ "pillar": "foundations",
+ "level": "L2",
+ "mode": "E",
+ "student_asks_en": "How do I verify entanglement?",
+ "student_asks_el": "Πώς επαληθεύω τη σύμπλεξη;",
+ "keywords": [
+  "verify entanglement",
+  "επαλήθευση σύμπλεξης",
+  "witness",
+  "μάρτυρας",
+  "fidelity",
+  "πιστότητα",
+  "concurrence",
+  "tomography bell",
+  "entanglement check",
+  "έλεγχος σύμπλεξης",
+  "threshold",
+  "κατώφλι",
+  "f > 1/2",
+  "πόσο συμπλεγμένο"
+ ],
+ "recipe_id": "UE04",
+ "params_default": {
+  "state": "Phi+"
+ },
+ "circuit": [
+  {
+   "g": "H",
+   "q": 0
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  }
+ ],
+ "variants": {
+  "ZZ": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   }
+  ],
+  "XX": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "H",
+    "q": 1
+   }
+  ],
+  "YY": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RX",
+    "q": 0,
+    "theta": 1.5707963267948966
+   },
+   {
+    "g": "RX",
+    "q": 1,
+    "theta": 1.5707963267948966
+   }
+  ]
+ },
+ "expected": "ZZ: |00⟩ 50%, |11⟩ 50%; XX: |00⟩ 50%, |11⟩ 50%; YY: |01⟩ 50%, |10⟩ 50%",
+ "facts": [
+  {
+   "el": "Ιδανικά: ⟨ZZ⟩ = 1,00, ⟨XX⟩ = 1,00, ⟨YY⟩ = -1,00 → F = 1,00. Κλασικό μείγμα 00/11: F = 0,50.",
+   "en": "Ideal: ⟨ZZ⟩ = 1.00, ⟨XX⟩ = 1.00, ⟨YY⟩ = -1.00 → F = 1.00. Classical 00/11 mixture: F = 0.50."
+  }
+ ],
+ "teaches_en": "Witnesses and thresholds: for a pure target, fidelity F > 1/2 witnesses entanglement.",
+ "teaches_el": "Μάρτυρες και κατώφλια: για στόχο καθαρής κατάστασης, πιστότητα F > 1/2 μαρτυρά σύμπλεξη.",
+ "limit_en": "Use the NMR box: a hardware F > 1/2 on pseudo-pure states does not settle the debate. Y is read with an extra run; the Mini shows only the populations.",
+ "limit_el": "Χρησιμοποίησε το πλαίσιο NMR: μια πιστότητα F > 1/2 σε ψευδοκαθαρές καταστάσεις δεν λύνει τη διαμάχη για το αν υπάρχει πράγματι σύμπλεξη. Η Y μετριέται με πρόσθετη εκτέλεση· το Mini δείχνει μόνο τις πληθυσμιακές τιμές.",
+ "nmr_box": true,
+ "next": "F01",
+ "references": [
+  "arXiv:1011.1382",
+  "arXiv:quant-ph/0009002"
+ ]
+}

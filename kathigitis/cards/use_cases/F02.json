@@ -1,0 +1,184 @@
+{
+ "id": "F02",
+ "spec_id": "F02",
+ "title_en": "The Peres–Mermin square",
+ "title_el": "Το τετράγωνο Peres–Mermin",
+ "pillar": "foundations",
+ "level": "L3",
+ "mode": "S",
+ "student_asks_en": "Do quantum measurement results exist before we measure?",
+ "student_asks_el": "Υπάρχουν τα αποτελέσματα μιας μέτρησης πριν μετρήσουμε;",
+ "keywords": [
+  "peres",
+  "mermin",
+  "contextuality",
+  "συμφραζόμενα",
+  "contextual",
+  "noncontextual",
+  "hidden variable",
+  "κρυφές μεταβλητές",
+  "πριν μετρήσουμε",
+  "before we measure",
+  "pre-existing",
+  "προϋπάρχουν",
+  "kochen",
+  "specker",
+  "realism",
+  "ρεαλισμός"
+ ],
+ "recipe_id": "F02",
+ "params_default": {
+  "state": "Ry(1.0) ⊗ Ry(0.6)"
+ },
+ "circuit": [
+  {
+   "g": "RY",
+   "q": 0,
+   "theta": 1.0
+  },
+  {
+   "g": "RY",
+   "q": 1,
+   "theta": 0.6
+  },
+  {
+   "g": "H",
+   "q": 0
+  },
+  {
+   "g": "H",
+   "q": 1
+  }
+ ],
+ "variants": {
+  "γραμμή 1 · row 1": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.0
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.6
+   },
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "H",
+    "q": 1
+   }
+  ],
+  "γραμμή 2 · row 2": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.0
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.6
+   }
+  ],
+  "γραμμή 3 · row 3": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.0
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.6
+   },
+   {
+    "g": "CZ"
+   },
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "H",
+    "q": 1
+   }
+  ],
+  "στήλη 1 · column 1": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.0
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.6
+   },
+   {
+    "g": "H",
+    "q": 0
+   }
+  ],
+  "στήλη 2 · column 2": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.0
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.6
+   },
+   {
+    "g": "H",
+    "q": 1
+   }
+  ],
+  "στήλη 3 · column 3": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.0
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.6
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "H",
+    "q": 0
+   }
+  ]
+ },
+ "expected": "γραμμή 1 · row 1: |00⟩ 72%, |01⟩ 20%, |10⟩ 6%, |11⟩ 2%; γραμμή 2 · row 2: |00⟩ 70%, |01⟩ 7%, |10⟩ 21%, |11⟩ 2%; γραμμή 3 · row 3: |00⟩ 50%, |01⟩ 35%, |10⟩ 15%; στήλη 1 · column 1: |00⟩ 84%, |01⟩ 8%, |10⟩ 7%, |11⟩ 1%; στήλη 2 · column 2: |00⟩ 60%, |01⟩ 17%, |10⟩ 18%, |11⟩ 5%; στήλη 3 · column 3: |00⟩ 48%, |01⟩ 26%, |10⟩ 24%, |11⟩ 2%",
+ "facts": [
+  {
+   "el": "Γινόμενα των τριών τιμών: γραμμές +1, +1, +1 · στήλες +1, +1, −1 (υπολογίστηκαν από τους πίνακες Pauli). Κβαντικό άθροισμα 6, κλασικό όριο 4.",
+   "en": "Products of the three values: rows +1, +1, +1 · columns +1, +1, −1 (computed from the Pauli matrices). Quantum sum 6, classical bound 4."
+  },
+  {
+   "el": "Κάθε γραμμή και στήλη διαβάζεται με μία αλλαγή βάσης πριν τη μέτρηση Z· το κύκλωμα ελέγχθηκε ότι μετρά ακριβώς τους τρεις τελεστές του.",
+   "en": "Each row and column is read with one basis change before the Z readout; the circuit was checked to measure exactly its three operators."
+  }
+ ],
+ "teaches_en": "Quantum theory allows no pre-existing values independent of which other measurements are made: a different kind of non-classicality from Bell nonlocality.",
+ "teaches_el": "Ο κβαντικός κόσμος δεν δέχεται προϋπάρχουσες τιμές ανεξάρτητες από το ποιες άλλες μετρήσεις γίνονται: διαφορετικό είδος μη κλασικότητας από τη μη τοπικότητα Bell.",
+ "limit_en": "With one basis change per context the product of the three values is fixed by the algebra, so the machine would always score the quantum maximum (minus noise) and tests nothing. A real test needs sequential compatible measurements on the same system (mid-circuit measurement), which the machine cannot do. Teach it on the simulator; for a hardware experiment use CHSH (E02).",
+ "limit_el": "Με μία αλλαγή βάσης ανά context το γινόμενο των τριών τιμών καθορίζεται από την άλγεβρα, άρα και το μηχάνημα θα έδινε πάντα το κβαντικό μέγιστο (μείον θόρυβο) και δεν ελέγχει τίποτα. Αληθινός έλεγχος θέλει διαδοχικές συμβατές μετρήσεις στο ίδιο σύστημα (μέτρηση στη μέση του κυκλώματος), που το μηχάνημα δεν κάνει. Διδάξτε το στον προσομοιωτή· για πείραμα στο μηχάνημα δες το CHSH (E02).",
+ "nmr_box": false,
+ "next": "E02",
+ "references": [
+  "arXiv:1304.1292",
+  "arXiv:2009.10751"
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "id": "S03",
+ "spec_id": "S03",
+ "title_en": "A phase transition in two spins",
+ "title_el": "Μετάβαση φάσης σε δύο σπιν",
+ "pillar": "simulation",
+ "level": "L3",
+ "mode": "S",
+ "student_asks_en": "What is a quantum phase transition?",
+ "student_asks_el": "Τι είναι μια κβαντική μετάβαση φάσης;",
+ "keywords": [
+  "phase transition",
+  "μετάβαση φάσης",
+  "ising",
+  "transverse field",
+  "εγκάρσιο πεδίο",
+  "crossover",
+  "magnet",
+  "μαγνήτης",
+  "ferromagnet",
+  "σιδηρομαγνητισμός",
+  "critical",
+  "κρίσιμο",
+  "ground state",
+  "correlation"
+ ],
+ "recipe_id": "S03",
+ "params_default": {
+  "h": [
+   0.2,
+   1.0,
+   2.0
+  ]
+ },
+ "circuit": [
+  {
+   "g": "RY",
+   "q": 0,
+   "theta": 0.49424
+  },
+  {
+   "g": "RY",
+   "q": 1,
+   "theta": -0.34009
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  },
+  {
+   "g": "RY",
+   "q": 0,
+   "theta": 1.74862
+  },
+  {
+   "g": "RY",
+   "q": 1,
+   "theta": 1.95327
+  }
+ ],
+ "variants": {
+  "h = 0.2": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.4359
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.35695
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 0.37105
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.34677
+   }
+  ],
+  "h = 1.0": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 0.49424
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": -0.34009
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.74862
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 1.95327
+   }
+  ],
+  "h = 2.0": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 0.47942
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": -1.01734
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.98713
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 2.64006
+   }
+  ]
+ },
+ "expected": "h = 0.2: |00⟩ 48%, |01⟩ 2%, |10⟩ 2%, |11⟩ 48%; h = 1.0: |00⟩ 36%, |01⟩ 14%, |10⟩ 14%, |11⟩ 36%; h = 2.0: |00⟩ 31%, |01⟩ 19%, |10⟩ 19%, |11⟩ 31%",
+ "facts": [
+  {
+   "el": "⟨ZZ⟩ στη θεμελιώδη κατάσταση (ακριβής διαγωνιοποίηση / κύκλωμα): h = 0.2: 0,928 / 0,928; h = 1.0: 0,447 / 0,447; h = 2.0: 0,243 / 0,242. Το κύκλωμα ταιριάζει με πιστότητα > 0,999999.",
+   "en": "⟨ZZ⟩ in the ground state (exact diagonalisation / circuit): h = 0.2: 0.928 / 0.928; h = 1.0: 0.447 / 0.447; h = 2.0: 0.243 / 0.242. The circuit matches with fidelity > 0.999999."
+  }
+ ],
+ "teaches_en": "The ground state changes character as the transverse field grows: the ZZ correlation drops.",
+ "teaches_el": "Η θεμελιώδης κατάσταση αλλάζει χαρακτήρα καθώς αυξάνει το εγκάρσιο πεδίο: η συσχέτιση ZZ πέφτει.",
+ "limit_en": "With two spins you get a smooth crossover, not a true phase transition: that appears only with many spins. The circuit parameters were found on the simulator, not by the machine.",
+ "limit_el": "Με δύο σπιν παίρνεις ομαλή μετάβαση (crossover), όχι αληθινή μετάβαση φάσης: αυτή εμφανίζεται μόνο σε πολλά σπιν. Οι παράμετροι του κυκλώματος βρέθηκαν στον προσομοιωτή, δεν υπολογίστηκαν από το μηχάνημα.",
+ "nmr_box": false,
+ "next": "S01",
+ "references": []
+}
