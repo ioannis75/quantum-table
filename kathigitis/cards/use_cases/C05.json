@@ -1,0 +1,106 @@
+{
+ "id": "C05",
+ "spec_id": "C05",
+ "title_en": "Why results are not perfect: noise folding",
+ "title_el": "Γιατί τα αποτελέσματα δεν είναι τέλεια: πολλαπλασιασμός θορύβου",
+ "pillar": "computing",
+ "level": "L3",
+ "mode": "E",
+ "student_asks_en": "Why are the results not perfect, and can we fix it?",
+ "student_asks_el": "Γιατί τα αποτελέσματα δεν βγαίνουν τέλεια, και μπορούμε να το διορθώσουμε;",
+ "keywords": [
+  "error mitigation",
+  "μετριασμός σφαλμάτων",
+  "noise",
+  "θόρυβος",
+  "zero-noise",
+  "extrapolation",
+  "extrapolate",
+  "εξαγωγή",
+  "folding",
+  "fold",
+  "readout error",
+  "error",
+  "σφάλμα",
+  "not perfect",
+  "δεν είναι τέλεια",
+  "fidelity",
+  "πιστότητα"
+ ],
+ "recipe_id": "C05",
+ "params_default": {
+  "folds": [
+   1,
+   3
+  ]
+ },
+ "circuit": [
+  {
+   "g": "H",
+   "q": 0
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  }
+ ],
+ "variants": {
+  "1 CNOT (κανονικό)": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   }
+  ],
+  "3 CNOT (θόρυβος ×3)": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   }
+  ]
+ },
+ "expected": "1 CNOT (κανονικό): |00⟩ 50%, |11⟩ 50%; 3 CNOT (θόρυβος ×3): |00⟩ 50%, |11⟩ 50%",
+ "facts": [
+  {
+   "el": "Μοντέλο θορύβου Gemini Mini Pro (χωρίς θόρυβο ανάγνωσης): ⟨ZZ⟩ με 1 CNOT = 0,866, με 3 CNOT = 0,840, εξαγωγή στο 0 = 0,880· ιδανικό 1,000.",
+   "en": "Gemini Mini Pro noise model (no readout noise): ⟨ZZ⟩ with 1 CNOT = 0.866, with 3 CNOT = 0.840, extrapolated to 0 = 0.880; ideal 1.000."
+  }
+ ],
+ "teaches_en": "If you multiply the noise by a known factor you can extrapolate to zero noise; this is not error correction.",
+ "teaches_el": "Αν πολλαπλασιάσεις τον θόρυβο σε γνωστό βαθμό, μπορείς να εξαγάγεις προς θόρυβο μηδέν· δεν είναι διόρθωση σφαλμάτων.",
+ "limit_en": "Three times the two-qubit gates: only run it on circuits with at most 3 CNOTs. A full error-correcting code needs three or more qubits. The numbers here come from the noise model, not from a measurement on the machine.",
+ "limit_el": "Τριπλάσιες πύλες δύο qubit: τρέξε το μόνο σε κυκλώματα με το πολύ 3 CNOT. Ένας πλήρης κώδικας διόρθωσης σφαλμάτων θέλει τρία qubit ή περισσότερα. Οι αριθμοί εδώ είναι από το μοντέλο θορύβου, όχι από μέτρηση στο μηχάνημα.",
+ "nmr_box": false,
+ "next": "L405",
+ "references": []
+}

@@ -1,0 +1,97 @@
+{
+ "id": "UC03",
+ "spec_id": "C03",
+ "title_en": "Phase estimation with one bit",
+ "title_el": "Εκτίμηση φάσης με ένα bit",
+ "pillar": "computing",
+ "level": "L3",
+ "mode": "E",
+ "student_asks_en": "How does a quantum computer find a frequency or an eigenvalue?",
+ "student_asks_el": "Πώς βρίσκει ένας κβαντικός υπολογιστής μια συχνότητα ή μια ιδιοτιμή;",
+ "keywords": [
+  "phase estimation",
+  "εκτίμηση φάσης",
+  "qft",
+  "fourier",
+  "eigenvalue",
+  "ιδιοτιμή",
+  "frequency",
+  "συχνότητα",
+  "kickback",
+  "controlled phase",
+  "shor",
+  "counting qubit",
+  "eigenphase",
+  "ιδιοφάση"
+ ],
+ "recipe_id": "UC03",
+ "params_default": {
+  "eigenphase": [
+   0,
+   0.5
+  ]
+ },
+ "circuit": [
+  {
+   "g": "X",
+   "q": 1
+  },
+  {
+   "g": "H",
+   "q": 0
+  },
+  {
+   "g": "CZ"
+  },
+  {
+   "g": "H",
+   "q": 0
+  }
+ ],
+ "variants": {
+  "ιδιοκατάσταση |0⟩ · eigenstate |0⟩": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "CZ"
+   },
+   {
+    "g": "H",
+    "q": 0
+   }
+  ],
+  "ιδιοκατάσταση |1⟩ · eigenstate |1⟩": [
+   {
+    "g": "X",
+    "q": 1
+   },
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "CZ"
+   },
+   {
+    "g": "H",
+    "q": 0
+   }
+  ]
+ },
+ "expected": "ιδιοκατάσταση |0⟩ · eigenstate |0⟩: |00⟩ 100%; ιδιοκατάσταση |1⟩ · eigenstate |1⟩: |11⟩ 100%",
+ "facts": [
+  {
+   "el": "Ιδανικά το qubit 0 διαβάζει 0 για ιδιοφάση 0 και 1 για ιδιοφάση 1/2, με πιθανότητα 100%.",
+   "en": "Ideally qubit 0 reads 0 for eigenphase 0 and 1 for eigenphase 1/2, with 100% probability."
+  }
+ ],
+ "teaches_en": "Phase kickback: an operator's eigenphase moves onto the counting qubit. It is the engine behind Shor and chemistry.",
+ "teaches_el": "Το phase kickback: η ιδιοφάση ενός τελεστή περνά στο qubit μέτρησης. Είναι η μηχανή πίσω από τον Shor και τη χημεία.",
+ "limit_en": "One bit of precision. A two-qubit QFT is an S/E extra.",
+ "limit_el": "Ένα bit ακρίβειας. Ένας QFT δύο qubit είναι πρόσθετο για προσομοιωτή ή μηχάνημα με αυξημένη ακρίβεια.",
+ "nmr_box": false,
+ "next": "L406",
+ "references": []
+}

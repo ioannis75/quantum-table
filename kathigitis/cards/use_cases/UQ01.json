@@ -1,0 +1,160 @@
+{
+ "id": "UQ01",
+ "spec_id": "Q01",
+ "title_en": "Can a quantum circuit learn?",
+ "title_el": "Μπορεί ένα κβαντικό κύκλωμα να μάθει;",
+ "pillar": "ml",
+ "level": "L3",
+ "mode": "E",
+ "student_asks_en": "Can a quantum circuit learn?",
+ "student_asks_el": "Μπορεί ένα κβαντικό κύκλωμα να μάθει;",
+ "keywords": [
+  "learn",
+  "μαθαίνει",
+  "machine learning",
+  "μηχανική μάθηση",
+  "classifier",
+  "κατηγοριοποιητής",
+  "xor",
+  "training",
+  "εκπαίδευση",
+  "variational classifier",
+  "neural",
+  "νευρωνικό",
+  "qml",
+  "quantum machine learning",
+  "κβαντική μηχανική μάθηση",
+  "ai",
+  "τεχνητή νοημοσύνη"
+ ],
+ "recipe_id": "UQ01",
+ "params_default": {
+  "w": 0.0
+ },
+ "circuit": [
+  {
+   "g": "RX",
+   "q": 0,
+   "theta": 0
+  },
+  {
+   "g": "RX",
+   "q": 1,
+   "theta": 3.141592653589793
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  },
+  {
+   "g": "RY",
+   "q": 1,
+   "theta": 0.0
+  }
+ ],
+ "variants": {
+  "(0,0)": [
+   {
+    "g": "RX",
+    "q": 0,
+    "theta": 0
+   },
+   {
+    "g": "RX",
+    "q": 1,
+    "theta": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.0
+   }
+  ],
+  "(0,π)": [
+   {
+    "g": "RX",
+    "q": 0,
+    "theta": 0
+   },
+   {
+    "g": "RX",
+    "q": 1,
+    "theta": 3.141592653589793
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.0
+   }
+  ],
+  "(π,0)": [
+   {
+    "g": "RX",
+    "q": 0,
+    "theta": 3.141592653589793
+   },
+   {
+    "g": "RX",
+    "q": 1,
+    "theta": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.0
+   }
+  ],
+  "(π,π)": [
+   {
+    "g": "RX",
+    "q": 0,
+    "theta": 3.141592653589793
+   },
+   {
+    "g": "RX",
+    "q": 1,
+    "theta": 3.141592653589793
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.0
+   }
+  ]
+ },
+ "expected": "(0,0): |00⟩ 100%; (0,π): |01⟩ 100%; (π,0): |11⟩ 100%; (π,π): |10⟩ 100%",
+ "facts": [
+  {
+   "el": "Η εκπαίδευση έγινε στον προσομοιωτή με σάρωση της w: καλύτερη w = 0,000, ορθότητα 100% (χωρίς CNOT: 50%). Κλάση = 1 όταν η έξοδος του qubit 1 είναι 1.",
+   "en": "Training was done on the simulator by scanning w: best w = 0.000, accuracy 100% (without CNOT: 50%). Class = 1 when the output of qubit 1 is 1."
+  }
+ ],
+ "teaches_en": "A circuit with classically trained parameters can classify XOR-type data that a circuit without an entangling gate cannot.",
+ "teaches_el": "Ένα κύκλωμα με παραμέτρους που εκπαιδεύονται κλασικά μπορεί να ταξινομήσει δεδομένα τύπου XOR που ένα κύκλωμα χωρίς πύλη σύμπλεξης δεν ξεχωρίζει.",
+ "limit_en": "Toy data; no advantage is claimed. Training is done on the simulator; the machine only runs the trained circuit as an inference check.",
+ "limit_el": "Παιχνιδιάρικα δεδομένα· δεν υπάρχει ισχυρισμός πλεονεκτήματος. Η εκπαίδευση γίνεται στον προσομοιωτή· το μηχάνημα κάνει μόνο έλεγχο εξαγωγής (inference).",
+ "nmr_box": false,
+ "next": "L406",
+ "references": []
+}

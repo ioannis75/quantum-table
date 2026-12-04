@@ -1,0 +1,93 @@
+{
+ "id": "UB06",
+ "spec_id": "B06",
+ "title_en": "Independent control of each qubit",
+ "title_el": "Ανεξάρτητος έλεγχος κάθε qubit",
+ "pillar": "foundations",
+ "level": "L1",
+ "mode": "H",
+ "student_asks_en": "Can I control each qubit separately?",
+ "student_asks_el": "Μπορώ να ελέγξω κάθε qubit χωριστά;",
+ "keywords": [
+  "independent",
+  "ανεξάρτητα",
+  "χωριστά",
+  "separately",
+  "product state",
+  "γινόμενο",
+  "ξεχωριστά qubit",
+  "each qubit",
+  "κάθε qubit",
+  "no correlation",
+  "χωρίς συσχέτιση",
+  "ελεγχος",
+  "control group",
+  "individual"
+ ],
+ "recipe_id": "UB06",
+ "params_default": {
+  "angles_deg": [
+   60,
+   120
+  ]
+ },
+ "circuit": [
+  {
+   "g": "RY",
+   "q": 0,
+   "theta": 1.0471975511965976
+  },
+  {
+   "g": "RY",
+   "q": 1,
+   "theta": 2.0943951023931953
+  }
+ ],
+ "variants": {
+  "Ry(60°) ⊗ Ry(120°)": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.0471975511965976
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 2.0943951023931953
+   }
+  ],
+  "Rx(90°) · Q1 αδρανές": [
+   {
+    "g": "RX",
+    "q": 0,
+    "theta": 1.5707963267948966
+   }
+  ],
+  "Ry(60°) + CNOT (συσχέτιση)": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.0471975511965976
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   }
+  ]
+ },
+ "expected": "Ry(60°) ⊗ Ry(120°): |00⟩ 19%, |01⟩ 56%, |10⟩ 6%, |11⟩ 19%; Rx(90°) · Q1 αδρανές: |00⟩ 50%, |10⟩ 50%; Ry(60°) + CNOT (συσχέτιση): |00⟩ 75%, |11⟩ 25%",
+ "facts": [
+  {
+   "el": "Μέγιστη απόκλιση από το γινόμενο P₀(a)·P₁(b): Ry(60°) ⊗ Ry(120°): 0,000, Rx(90°) · Q1 αδρανές: 0,000, Ry(60°) + CNOT (συσχέτιση): 0,187.",
+   "en": "Largest deviation from the product P₀(a)·P₁(b): Ry(60°) ⊗ Ry(120°): 0.000, Rx(90°) · Q1 αδρανές: 0.000, Ry(60°) + CNOT (συσχέτιση): 0.187."
+  }
+ ],
+ "teaches_en": "No correlation without an interaction: this is the control for every entanglement card.",
+ "teaches_el": "Χωρίς αλληλεπίδραση δεν υπάρχει συσχέτιση: αυτός είναι ο μάρτυρας ελέγχου για κάθε πείραμα σύμπλεξης.",
+ "limit_en": "NMR gives probabilities averaged over about 10²⁰ molecules, not single 0s and 1s; there are no shots. On the machine the deviation from the product is not exactly 0 because of noise.",
+ "limit_el": "Το NMR δίνει απευθείας πιθανότητες (μέσος όρος ~10²⁰ μορίων), όχι μεμονωμένα 0 και 1· δεν υπάρχουν shots. Στο μηχάνημα η απόκλιση από το γινόμενο δεν είναι ακριβώς 0 λόγω θορύβου.",
+ "nmr_box": false,
+ "next": "B01",
+ "references": []
+}

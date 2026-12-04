@@ -28,7 +28,7 @@ from engines import circuit as C, nmr_twin
 import relay
 from relay import hw as spinq   # the SpinQ portal here, or (on the public front) the lab PC through the link
 from professor import answer, cache
-from professor.plan import CARDS, UNITS, plan
+from professor.plan import CARDS, NMR_BOX, SPEC_MAP, UNITS, plan
 
 HERE = Path(__file__).parent
 app = FastAPI(title="El Professor: NTUA two-qubit NMR lab", version="1.0",
@@ -115,7 +115,7 @@ def _warm():
 
 @app.get("/api/cards")
 def cards():
-    return {"cards": list(CARDS.values()), "units": UNITS, "labels": engines.LABELS}
+    return {"cards": list(CARDS.values()), "units": UNITS, "labels": engines.LABELS, "nmr_box": NMR_BOX, "spec_map": SPEC_MAP}
 
 
 @app.get("/api/questions")
@@ -410,7 +410,7 @@ def mcp_card(request: Request):
     base = auth.public_url(request)
     return {"name": "io.github.ioannis75/nmr-lab", "title": mcp_server.SERVER["title"], "version": mcp_server.SERVER["version"],
             "description": "Run quantum circuits on a real two-qubit NMR quantum computer (NTUA lab), with simulators, "
-                           "49 experiment cards and a local AI professor.",
+                           "68 experiment cards and a local AI professor.",
             "websiteUrl": base, "documentation": f"{base}/llms.txt",
             "remotes": [{"type": "streamable-http", "url": f"{base}/mcp"}],
             "authentication": {"required": False, "schemes": ["bearer"],

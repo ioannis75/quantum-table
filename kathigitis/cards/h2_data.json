@@ -1,0 +1,23 @@
+{
+ "R_angstrom": 0.735,
+ "basis": "STO-3G",
+ "method": "RHF orbitals, Jordan-Wigner, projected on one-up-one-down (Sz=0) states, 4x4 = 2 qubits (q0 = orbital of the up electron, q1 = of the down electron; 0 = bonding)",
+ "nuclear_repulsion_Ha": 0.7199689944489797,
+ "pauli": {
+  "II": -1.0523732457728598,
+  "IZ": -0.3979374248431793,
+  "XX": 0.18093119978423144,
+  "ZI": -0.3979374248431793,
+  "ZZ": 0.011280104256235185
+ },
+ "E_electronic_exact_Ha": -1.8572750302023793,
+ "E_total_fci_Ha": -1.137306035753399,
+ "hf_electronic_Ha": -1.8369679912029833,
+ "tool": "pyscf 2.15.1",
+ "all_eigenvalues_electronic": [
+  -1.8572750302023793,
+  -1.2445845498133266,
+  -0.8827221502448634,
+  -0.22491125283087002
+ ]
+}

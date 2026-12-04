@@ -144,7 +144,8 @@
    "volume_el": null,
    "cards": [
     "B01",
-    "Q07"
+    "Q07",
+    "UE04"
    ],
    "a_en": "Two qubits whose joint state cannot be split into two separate states. Each result alone is random, but the two results match in a way no classical pair can copy.",
    "a_el": "Δύο qubit με κοινή κατάσταση που δεν χωρίζεται σε δύο ξεχωριστές. Κάθε αποτέλεσμα μόνο του είναι τυχαίο, αλλά τα δύο ταιριάζουν με τρόπο που κανένα κλασικό ζευγάρι δεν αντιγράφει.",
@@ -373,7 +374,9 @@
    "evidence": "volume",
    "volume_el": null,
    "cards": [
-    "Q04"
+    "Q04",
+    "S02",
+    "M02"
    ],
    "a_en": "Most promising: simulating molecules and materials, some searches and optimisation, and, rarely, factoring huge numbers.",
    "a_el": "Οι πιο ελπιδοφόρες: προσομοίωση μορίων και υλικών, κάποιες αναζητήσεις και βελτιστοποιήσεις, και σπάνια η παραγοντοποίηση τεράστιων αριθμών.",
@@ -405,7 +408,8 @@
    "evidence": "volume",
    "volume_el": null,
    "cards": [
-    "Q04"
+    "Q04",
+    "S02"
    ],
    "a_en": "Today mostly research and teaching. The hoped-for uses are chemistry and materials, some optimisation, and code-breaking.",
    "a_el": "Σήμερα κυρίως για έρευνα και εκπαίδευση. Οι ελπίδες αφορούν χημεία και υλικά, κάποια βελτιστοποίηση και την παραβίαση κωδίκων.",
@@ -470,7 +474,8 @@
    "volume_el": null,
    "cards": [
     "C07",
-    "Q05"
+    "Q05",
+    "K03"
    ],
    "a_en": "Usually quantum key distribution (BB84): two people share a secret key using qubits, and an eavesdropper leaves a detectable trace.",
    "a_el": "Συνήθως η κβαντική διανομή κλειδιού (BB84): δύο άνθρωποι μοιράζονται μυστικό κλειδί με qubit και όποιος κρυφακούει αφήνει ανιχνεύσιμο ίχνος.",
@@ -518,7 +523,8 @@
    "evidence": "volume",
    "volume_el": null,
    "cards": [
-    "N05"
+    "N05",
+    "UB04"
    ],
    "a_en": "A qubit leaking its quantum state into its surroundings. It is the main reason quantum computers make errors, and why they must be fast and well isolated.",
    "a_el": "Η διαρροή της κβαντικής κατάστασης ενός qubit στο περιβάλλον. Είναι ο βασικός λόγος που οι κβαντικοί υπολογιστές κάνουν λάθη και πρέπει να είναι γρήγοροι και καλά απομονωμένοι.",
@@ -585,7 +591,8 @@
    "volume_el": null,
    "cards": [
     "Q04",
-    "C02"
+    "C02",
+    "S02"
    ],
    "a_en": "Grover's search among 4 items in one query, Deutsch's constant-or-balanced test, BB84 key sharing. You can run them on the simulator and the two-qubit machine here.",
    "a_el": "Η αναζήτηση Grover σε 4 στοιχεία με ένα ερώτημα, το τεστ Deutsch, η διανομή κλειδιού BB84. Μπορείς να τα τρέξεις στον προσομοιωτή και στο μηχάνημα δύο qubit εδώ.",
@@ -816,7 +823,8 @@
    "evidence": "paa",
    "volume_el": null,
    "cards": [
-    "Q04"
+    "Q04",
+    "S02"
    ],
    "a_en": "Today: research on molecules for drugs and batteries, test runs of small algorithms, and teaching machines like ours. Everyday products do not use it yet.",
    "a_el": "Σήμερα: έρευνα σε μόρια για φάρμακα και μπαταρίες, δοκιμές μικρών αλγορίθμων και εκπαιδευτικά μηχανήματα όπως το δικό μας. Προϊόντα καθημερινής χρήσης δεν το χρησιμοποιούν ακόμα.",

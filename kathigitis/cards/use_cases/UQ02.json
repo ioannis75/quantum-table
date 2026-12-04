@@ -1,0 +1,270 @@
+{
+ "id": "UQ02",
+ "spec_id": "Q02",
+ "title_en": "Quantum kernel",
+ "title_el": "Κβαντικός πυρήνας (kernel)",
+ "pillar": "ml",
+ "level": "L3",
+ "mode": "E",
+ "student_asks_en": "What is a quantum kernel?",
+ "student_asks_el": "Τι είναι ένας κβαντικός πυρήνας;",
+ "keywords": [
+  "kernel",
+  "πυρήνας",
+  "quantum kernel",
+  "κβαντικός πυρήνας",
+  "feature map",
+  "svm",
+  "machine learning",
+  "μηχανική μάθηση",
+  "overlap",
+  "επικάλυψη",
+  "similarity",
+  "ομοιότητα",
+  "classifier",
+  "κατηγοριοποίηση"
+ ],
+ "recipe_id": "UQ02",
+ "params_default": {
+  "points": {
+   "a": [
+    0.4,
+    1.1
+   ],
+   "b": [
+    1.5,
+    0.2
+   ],
+   "c": [
+    2.6,
+    2.0
+   ]
+  }
+ },
+ "circuit": [
+  {
+   "g": "RY",
+   "q": 0,
+   "theta": 0.4
+  },
+  {
+   "g": "RY",
+   "q": 1,
+   "theta": 1.1
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  },
+  {
+   "g": "RZ",
+   "q": 1,
+   "theta": 0.44000000000000006
+  },
+  {
+   "g": "RZ",
+   "q": 1,
+   "theta": -0.30000000000000004
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  },
+  {
+   "g": "RY",
+   "q": 1,
+   "theta": -0.2
+  },
+  {
+   "g": "RY",
+   "q": 0,
+   "theta": -1.5
+  }
+ ],
+ "variants": {
+  "k(a, a)": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 0.4
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 1.1
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": 0.44000000000000006
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": -0.44000000000000006
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": -1.1
+   },
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": -0.4
+   }
+  ],
+  "k(a, b)": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 0.4
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 1.1
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": 0.44000000000000006
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": -0.30000000000000004
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": -0.2
+   },
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": -1.5
+   }
+  ],
+  "k(a, c)": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 0.4
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 1.1
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": 0.44000000000000006
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": -5.2
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": -2.0
+   },
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": -2.6
+   }
+  ],
+  "k(b, c)": [
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": 1.5
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": 0.2
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": 0.30000000000000004
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": -5.2
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RY",
+    "q": 1,
+    "theta": -2.0
+   },
+   {
+    "g": "RY",
+    "q": 0,
+    "theta": -2.6
+   }
+  ]
+ },
+ "expected": "k(a, a): |00⟩ 100%; k(a, b): |00⟩ 59%, |01⟩ 14%, |10⟩ 22%, |11⟩ 5%; k(a, c): |00⟩ 9%, |01⟩ 2%, |10⟩ 34%, |11⟩ 55%; k(b, c): |00⟩ 18%, |01⟩ 33%, |10⟩ 13%, |11⟩ 35%",
+ "facts": [
+  {
+   "el": "Τιμές πυρήνα: k(a,a) = 1,000; k(a,b) = 0,587; k(a,c) = 0,087; k(b,c) = 0,184. Ο πίνακας είναι συμμετρικός (ελέγχθηκε).",
+   "en": "Kernel values: k(a,a) = 1.000; k(a,b) = 0.587; k(a,c) = 0.087; k(b,c) = 0.184. The matrix is symmetric (checked)."
+  }
+ ],
+ "teaches_en": "A quantum kernel measures the similarity of two data points as the overlap of two quantum states.",
+ "teaches_el": "Ο κβαντικός πυρήνας μετρά την ομοιότητα δύο σημείων δεδομένων ως επικάλυψη δύο κβαντικών καταστάσεων.",
+ "limit_en": "Only a few points fit in the machine's queue and the matrix is mostly simulated. The circuits use 2 CNOTs. No advantage is claimed.",
+ "limit_el": "Λίγα σημεία χωρούν στην ουρά του μηχανήματος και ο πίνακας υπολογίζεται κυρίως στον προσομοιωτή. Τα κυκλώματα χρησιμοποιούν 2 CNOT. Δεν υπάρχει ισχυρισμός πλεονεκτήματος.",
+ "nmr_box": false,
+ "next": "UQ01",
+ "references": []
+}

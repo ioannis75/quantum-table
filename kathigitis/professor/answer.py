@@ -7,7 +7,7 @@ from pathlib import Path
 
 import httpx
 
-from .plan import CARDS, plan as make_plan
+from .plan import CARDS, NMR_BOX, plan as make_plan
 
 HERE = Path(__file__).parent
 LOG = HERE.parent / "out" / "professor_log.jsonl"
@@ -22,11 +22,20 @@ def ollama_urls():
     return [u.rstrip("/") for u in urls if u]
 
 
+def limit(c, lang):
+    return c.get("limit_en") if lang == "en" and c.get("limit_en") else c["limit_el"]
+
+
+def nmr_box(lang):
+    return NMR_BOX["en" if lang == "en" else "el"]
+
+
 def card_text(cid, lang):
     c = CARDS[cid]
     t = c["title_el"] if lang == "el" else c["title_en"]
-    return (f"[{cid}] {t} | rung {c['rung']} | mode {c['mode']} | engines {', '.join(c['engines'])}\n"
-            f"Ερώτηση: {c['question_el']}\nΑπόσπασμα: {c['quote_el']}\nΑναμενόμενο: {c['expected_el']}\nΌριο: {c['limit_el']}")
+    return (f"[{cid}] {t} | rung {c['rung']} | mode {c.get('mode_label', c['mode'])} | engines {', '.join(c['engines'])}\n"
+            f"Ερώτηση: {c['question_el']}\nΑπόσπασμα: {c['quote_el']}\nΑναμενόμενο: {c['expected_el']}\nΌριο: {limit(c, lang)}"
+            + (f"\nΠλαίσιο NMR (λέξη προς λέξη): {nmr_box(lang)}" if c.get("nmr_box") else ""))
 
 
 def build_prompt(p, msg, run_record=None):
@@ -191,14 +200,18 @@ def card_block(cid, lang, full=False):
     """The card as the model sees it: the ready explanation first (small models mostly adapt it)."""
     c = CARDS[cid]
     t = c["title_el" if lang == "el" else "title_en"]
-    parts = [f"ΚΑΡΤΑ {cid}: {t}", c["explain_el" if lang == "el" else "explain_en"]]
+    parts = [f"ΚΑΡΤΑ {cid}: {t} · επίπεδο {c['rung']} · ετικέτα {c.get('mode_label', c['mode'])}", c["explain_el" if lang == "el" else "explain_en"]]
+    if c.get("nmr_box"):
+        parts.append(f"Πλαίσιο NMR (λέξη προς λέξη): {nmr_box(lang)}")
     if full:
         parts += [f"Πηγή: {c['quote_el']}", f"Αναμενόμενο (ιδανικό): {c['expected_el']}"]
+        for f in c.get("facts", []):
+            parts.append(f"Αριθμός από υπολογισμό: {f['el' if lang == 'el' else 'en']}")
         if c.get("misconception_el"):
             parts.append(f"Συχνή παρανόηση: {c['misconception_el']}")
         if c.get("qbook"):
             parts.append(f"QBook101 (QWorld, CC BY 4.0): {c['qbook']['note_el' if lang == 'el' else 'note_en']}")
-    parts.append(f"Όριο: {c['limit_el'][:260]}")
+    parts.append(f"Όριο: {limit(c, lang)[:420]}")
     return "\n".join(parts)
 
 
@@ -346,7 +359,8 @@ def rule_based(p):
         steps.append({"title": c["title_el"] if lang == "el" else c["title_en"], "card": cid, "engine": eng,
                       "why": c["quote_el"]})
     c0 = CARDS[p["cards"][0]]
-    summary = c0["question_el" if lang == "el" else "question_en"] + " " + c0["quote_el"] + " — " + c0["limit_el"]
+    summary = (f"[{c0['rung']} · {c0.get('mode_label', c0['mode'])}] " + c0["question_el" if lang == "el" else "question_en"] + " " + c0["quote_el"]
+               + " — " + limit(c0, lang) + (" " + nmr_box(lang) if c0.get("nmr_box") and c0["id"] != "F01" else ""))
     nxt = next((cid for cid in CARDS if CARDS[cid]["rung"] > c0["rung"] and CARDS[cid]["rung"] != "L4"), None)
     return {"summary": summary, "steps": steps,
             "check_question": ("Τι περιμένεις να δεις; " if lang == "el" else "What do you expect to see? ") + c0["expected_el"],

@@ -1,0 +1,43 @@
+{
+ "id": "F01",
+ "spec_id": "F01",
+ "title_en": "Is NMR entanglement real?",
+ "title_el": "Είναι αληθινή η σύμπλεξη στο NMR;",
+ "pillar": "foundations",
+ "level": "L3",
+ "mode": "K",
+ "student_asks_en": "Is what we see in NMR real entanglement?",
+ "student_asks_el": "Είναι πραγματική σύμπλεξη αυτό που βλέπουμε στο NMR;",
+ "keywords": [
+  "nmr entanglement",
+  "σύμπλεξη nmr",
+  "pseudo-entangled",
+  "ψευδοσυμπλεγμένη",
+  "pseudo-pure",
+  "ψευδοκαθαρή",
+  "separable",
+  "διαχωρίσιμη",
+  "debate",
+  "διαμάχη",
+  "braunstein",
+  "real entanglement",
+  "πραγματική σύμπλεξη",
+  "is it entangled"
+ ],
+ "recipe_id": "F01",
+ "params_default": null,
+ "circuit": [],
+ "variants": null,
+ "expected": "—",
+ "facts": [],
+ "teaches_en": "NMR signals can be reproduced by separable states: we call the results correlations, not entanglement.",
+ "teaches_el": "Τα σήματα NMR μπορεί να αναπαράγονται από διαχωρίσιμες καταστάσεις: ονομάζουμε τα αποτελέσματα συσχετίσεις, όχι σύμπλεξη.",
+ "limit_en": "Good for advanced students. The debate is open; this card does not close it.",
+ "limit_el": "Καλό για προχωρημένους φοιτητές. Η διαμάχη είναι ανοιχτή· η κάρτα δεν την κλείνει.",
+ "nmr_box": true,
+ "next": "E02",
+ "references": [
+  "arXiv:1011.1382",
+  "arXiv:quant-ph/0009002"
+ ]
+}

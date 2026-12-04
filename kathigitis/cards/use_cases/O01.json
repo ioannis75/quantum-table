@@ -1,0 +1,191 @@
+{
+ "id": "O01",
+ "spec_id": "O01",
+ "title_en": "QAOA on two nodes: optimisation",
+ "title_el": "QAOA σε δύο κόμβους: βελτιστοποίηση",
+ "pillar": "ml",
+ "level": "L3",
+ "mode": "E",
+ "student_asks_en": "How could a quantum computer help with optimisation?",
+ "student_asks_el": "Πώς θα βοηθούσε ένας κβαντικός υπολογιστής στη βελτιστοποίηση;",
+ "keywords": [
+  "qaoa",
+  "optimisation",
+  "optimization",
+  "βελτιστοποίηση",
+  "maxcut",
+  "max-cut",
+  "γράφος",
+  "graph",
+  "cost function",
+  "συνάρτηση κόστους",
+  "mixer",
+  "variational",
+  "combinatorial",
+  "συνδυαστική",
+  "traveling",
+  "ισινγκ",
+  "ising"
+ ],
+ "recipe_id": "O01",
+ "params_default": {
+  "gamma": 1.570796,
+  "beta": 0.383972
+ },
+ "circuit": [
+  {
+   "g": "H",
+   "q": 0
+  },
+  {
+   "g": "H",
+   "q": 1
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  },
+  {
+   "g": "RZ",
+   "q": 1,
+   "theta": -1.570796
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  },
+  {
+   "g": "RX",
+   "q": 0,
+   "theta": 0.767944
+  },
+  {
+   "g": "RX",
+   "q": 1,
+   "theta": 0.767944
+  }
+ ],
+ "variants": {
+  "βέλτιστο · optimum (γ=1,57, β=0,38)": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "H",
+    "q": 1
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": -1.570796
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RX",
+    "q": 0,
+    "theta": 0.767944
+   },
+   {
+    "g": "RX",
+    "q": 1,
+    "theta": 0.767944
+   }
+  ],
+  "γ = 0, β = 0": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "H",
+    "q": 1
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RX",
+    "q": 0,
+    "theta": 0
+   },
+   {
+    "g": "RX",
+    "q": 1,
+    "theta": 0
+   }
+  ],
+  "γ = π/2, β = 0 (χωρίς μίκτη)": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "H",
+    "q": 1
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": -1.5707963267948966
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RX",
+    "q": 0,
+    "theta": 0
+   },
+   {
+    "g": "RX",
+    "q": 1,
+    "theta": 0
+   }
+  ]
+ },
+ "expected": "βέλτιστο · optimum (γ=1,57, β=0,38): |01⟩ 50%, |10⟩ 50%; γ = 0, β = 0: |00⟩ 25%, |01⟩ 25%, |10⟩ 25%, |11⟩ 25%; γ = π/2, β = 0 (χωρίς μίκτη): |00⟩ 25%, |01⟩ 25%, |10⟩ 25%, |11⟩ 25%",
+ "facts": [
+  {
+   "el": "Πιθανότητα κοψίματος: βέλτιστο 100%, γ = β = 0: 50%, χωρίς μίκτη: 50%.",
+   "en": "Cut probability: optimum 100%, γ = β = 0: 50%, no mixer: 50%."
+  }
+ ],
+ "teaches_en": "The QAOA loop: a circuit with two parameters (γ, β), a cost measurement and a classical optimiser.",
+ "teaches_el": "Ο βρόχος QAOA: ένα κύκλωμα με δύο παραμέτρους (γ, β), μια μέτρηση του κόστους και ένας κλασικός βελτιστοποιητής.",
+ "limit_en": "A trivial graph: it shows the loop, not any benefit. The ZZ phase costs two CNOTs.",
+ "limit_el": "Τετριμμένος γράφος: δείχνει τον βρόχο, όχι κάποιο όφελος. Υλοποιεί ένα ZZ με δύο CNOT· το κόστος σε πύλες είναι 2 CNOT.",
+ "nmr_box": false,
+ "next": "UQ02",
+ "references": []
+}

@@ -1,0 +1,202 @@
+{
+ "id": "M02",
+ "spec_id": "M02",
+ "title_en": "NOON sensor: does entanglement help?",
+ "title_el": "Αισθητήρας NOON: βοηθά η σύμπλεξη;",
+ "pillar": "sensing",
+ "level": "L3",
+ "mode": "E",
+ "student_asks_en": "Does entanglement make a better sensor?",
+ "student_asks_el": "Κάνει η σύμπλεξη έναν καλύτερο αισθητήρα;",
+ "keywords": [
+  "sensor",
+  "αισθητήρας",
+  "sensing",
+  "μέτρηση πεδίου",
+  "magnetometer",
+  "μαγνητόμετρο",
+  "noon",
+  "heisenberg limit",
+  "όριο heisenberg",
+  "standard quantum limit",
+  "shot noise",
+  "metrology",
+  "μετρολογία",
+  "ακρίβεια",
+  "precision"
+ ],
+ "recipe_id": "M02",
+ "params_default": {
+  "phi_deg": 45
+ },
+ "circuit": [
+  {
+   "g": "H",
+   "q": 0
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  },
+  {
+   "g": "RZ",
+   "q": 0,
+   "theta": 0.7853981633974483
+  },
+  {
+   "g": "RZ",
+   "q": 1,
+   "theta": 0.7853981633974483
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  },
+  {
+   "g": "H",
+   "q": 0
+  }
+ ],
+ "variants": {
+  "συμπλεγμένα · entangled φ=0°": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RZ",
+    "q": 0,
+    "theta": 0
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "H",
+    "q": 0
+   }
+  ],
+  "συμπλεγμένα · entangled φ=45°": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RZ",
+    "q": 0,
+    "theta": 0.7853981633974483
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": 0.7853981633974483
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "H",
+    "q": 0
+   }
+  ],
+  "συμπλεγμένα · entangled φ=90°": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "RZ",
+    "q": 0,
+    "theta": 1.5707963267948966
+   },
+   {
+    "g": "RZ",
+    "q": 1,
+    "theta": 1.5707963267948966
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   },
+   {
+    "g": "H",
+    "q": 0
+   }
+  ],
+  "ένα qubit · single φ=45°": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "RZ",
+    "q": 0,
+    "theta": 0.7853981633974483
+   },
+   {
+    "g": "H",
+    "q": 0
+   }
+  ],
+  "ένα qubit · single φ=90°": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "RZ",
+    "q": 0,
+    "theta": 1.5707963267948966
+   },
+   {
+    "g": "H",
+    "q": 0
+   }
+  ]
+ },
+ "expected": "συμπλεγμένα · entangled φ=0°: |00⟩ 100%; συμπλεγμένα · entangled φ=45°: |00⟩ 50%, |10⟩ 50%; συμπλεγμένα · entangled φ=90°: |10⟩ 100%; ένα qubit · single φ=45°: |00⟩ 85%, |10⟩ 15%; ένα qubit · single φ=90°: |00⟩ 50%, |10⟩ 50%",
+ "facts": [
+  {
+   "el": "Πληροφορία Fisher ανά εκτέλεση: συμπλεγμένα 4,00, ένα qubit 1,00 (δύο ανεξάρτητα: 2,00). Λόγος σφάλματος φάσης √(4/2) = 1,414.",
+   "en": "Fisher information per run: entangled 4.00, single qubit 1.00 (two independent: 2.00). Phase-error ratio √(4/2) = 1.414."
+  }
+ ],
+ "teaches_en": "The standard quantum limit against the Heisenberg limit: for N = 2 the gain is a factor of √2.",
+ "teaches_el": "Το κατώφλι του κλασικού αισθητήρα (τυπικό κβαντικό όριο) και το όριο Heisenberg: για N = 2 η διαφορά είναι ένας παράγοντας √2.",
+ "limit_en": "Entangled states lose coherence faster, so the real gain is below about 1.4. NMR has no shots: the error comes from the instrument (repeat runs), not from sampling. Use the NMR box for the word entanglement.",
+ "limit_el": "Οι συμπλεγμένες καταστάσεις χάνουν τη συνοχή πιο γρήγορα, άρα το κέρδος στην πράξη είναι μικρότερο από ~1,4. Στο NMR δεν υπάρχουν shots: το σφάλμα προέρχεται από το όργανο (επαναλήψεις), όχι από δειγματοληψία. Χρησιμοποίησε το πλαίσιο NMR για τη σύμπλεξη.",
+ "nmr_box": true,
+ "next": "M04",
+ "references": [
+  "arXiv:0811.4350",
+  "arXiv:0907.1372",
+  "arXiv:2208.11524"
+ ]
+}

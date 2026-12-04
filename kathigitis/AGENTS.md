@@ -2,7 +2,7 @@
 
 The lab's equipment is open to AI assistants (Claude, ChatGPT, Gemini, local agents) and scripts:
 
-- **49 experiment cards** (L0 to L4) on one and two qubits, from the report «Από τα bits στα qubits»
+- **68 experiment cards** (L0 to L4, including the two-qubit use cases of every quantum-technology pillar) on one and two qubits, from the report «Από τα bits στα qubits»
 - **simulators**: ideal, and a noise model of the machine (T1, T2*, pulse errors, readout)
 - **a local AI professor** (runs on the lab PC; no cloud model)
 - **the real machine**: SpinQ Gemini Mini Pro, two-qubit NMR (qubit 0 = ¹H, qubit 1 = ³¹P)

@@ -11,6 +11,8 @@ _PUB = Path(__file__).parent.parent / "cards" / "public_cards.json"     # plain-
 if _PUB.exists():
     CARDS.update({c["id"]: c for c in json.loads(_PUB.read_text("utf-8"))["cards"]})
 UNITS = _DATA.get("units", [])
+NMR_BOX = _DATA.get("nmr_box", {"el": "", "en": ""})   # verbatim text for every entanglement card
+SPEC_MAP = _DATA.get("spec_map", {})   # use-case library ID -> the card(s) that answer it
 RUNGS = ["L0", "L1", "L2", "L3", "L4"]
 GATE_BUDGET_CNOT = 4          # placeholder until the unit's budget is measured (open item)
 ADVANCED = ["hamiltonian", "χαμιλτον", "fidelity", "πιστότητ", "πίνακα πυκνότητας", "density matrix", "unitary", "μοναδιακ",

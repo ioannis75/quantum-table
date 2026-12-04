@@ -1,5 +1,5 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-let LANG = 'el', CARDS = [], UNITS = [], LABELS = {};
+let LANG = 'el', CARDS = [], UNITS = [], LABELS = {}, NMRBOX = { el: '', en: '' };
 try { LANG = localStorage.getItem('lang') || 'el'; } catch (e) {}
 const T = (el, en) => (LANG === 'el' ? el : en);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -61,7 +61,7 @@ function route() {
   $$('nav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + page));
   if (page === 'card') showCard(arg);
   if (page === 'learn' || page === 'home') { renderToday(); renderUnits(); }
-  if (page === 'home') renderCloud();
+  if (page === 'home') { renderCloud(); const f = $('#introFrame'); if (f && !f.src) f.src = f.dataset.src; }
   if (page === 'login') { location.replace('#account'); return; }
   if (page === 'account') showAccount();
   if (page === 'ai') showAI();
@@ -118,7 +118,7 @@ function showCard(id) {
   if (!c) { $('#cardBody').innerHTML = '<p>?</p>'; return; }
   const variants = c.variants ? Object.keys(c.variants) : null;
   $('#cardBody').innerHTML = `
-    <h2>${esc(title(c))} <span class="muted">${c.id} · ${c.rung}</span></h2>
+    <h2>${esc(title(c))} <span class="muted">${c.id} · ${c.rung} · ${esc(c.mode_label || c.mode)}</span></h2>
     ${unitOf(c.id) ? `<p class="chip">${esc(T(unitOf(c.id).title_el, unitOf(c.id).title_en))} · ${T('μάθημα', 'lesson')} ${c.lesson_no} ${T('από', 'of')} ${unitOf(c.id).cards.length} · ~${c.minutes} ${T('λεπτά', 'min')}</p>` : ''}
     ${(c.wall || (c.engines.length && !(c.engines.includes('nmr_twin') || c.engines.includes('spinq')))) ? `<p class="simonly">${c.wall ? '🛑 ' + T('Εδώ σταματά το μηχάνημα. Από εδώ και πέρα: μόνο προσομοίωση.', 'The machine stops here. From here on: simulation only.') : '💻 ' + T('Μόνο προσομοίωση, όχι στο NMR.', 'Simulation only, not on the NMR.')}</p>` : ''}
     <p><b>${esc(LANG === 'el' ? c.question_el : c.question_en)}</b></p>
@@ -130,7 +130,12 @@ function showCard(id) {
     ${variants ? `<label>${T('Παραλλαγή', 'Variant')} <select id="variant">${variants.map((v) => `<option>${esc(v)}</option>`).join('')}</select></label>` : ''}
     ${c.public ? '' : `<p>${T('Αναμενόμενο', 'Expected')}: ${esc(c.expected_el)}</p>`}
     <div id="idealBars"></div>
-    <p class="honest">${esc(c.limit_el)}</p>
+    ${(c.facts || []).map((f) => `<p class="note">🔢 ${esc(LANG === 'el' ? f.el : f.en)}</p>`).join('')}
+    <p class="honest">${esc(LANG === 'el' || !c.limit_en ? c.limit_el : c.limit_en)}</p>
+    ${(c.references || []).length ? `<p class="note">${T('Βιβλιογραφία', 'References')}: ${c.references.map(esc).join(' · ')}</p>` : ''}
+    ${c.engines.includes('nmr_twin') ? `<p class="note"><a href="https://ioannis75.github.io/bits-to-qubits/" target="_blank" rel="noopener">${T('Περισσότερα για την προσομοίωση NMR (δημόσια σελίδα)', 'More on the NMR simulation (public page)')}</a></p>` : ''}
+    ${c.nmr_box && c.id !== 'F01' ? `<p class="honest">${esc(LANG === 'el' ? NMRBOX.el : NMRBOX.en)}</p>` : ''}
+    ${c.sdk_check ? `<p class="simonly">${T('Ετικέτα SDK?: δεν τρέχει ακόμα· χρειάζεται χρονισμένες καθυστερήσεις που το SDK ίσως δεν έχει.', 'Label SDK?: does not run yet; it needs timed delays the SDK may not have.')}</p>` : ''}
     ${c.qbook ? `<p class="note">📖 ${esc(LANG === 'el' ? c.qbook.note_el : c.qbook.note_en)} <a href="${esc(c.qbook.url)}" target="_blank" rel="noopener">QBook101 · ${esc(c.qbook.title)}</a> <span class="muted">(QWorld, CC BY 4.0)</span></p>` : ''}
     <div class="actions">
       ${c.circuit.length ? `<button class="btn primary" id="runSim">${T('Τρέξε στον προσομοιωτή', 'Run on simulator')}</button>` : ''}
@@ -315,7 +320,7 @@ function renderCloud() {
 }
 fetch('/api/questions').then((r) => r.json()).then((j) => { BANK = j; renderCloud(); }).catch(() => {});
 
-fetch('/api/cards').then((r) => r.json()).then((j) => { CARDS = j.cards; UNITS = j.units || []; LABELS = j.labels; applyLang(); route(); });
+fetch('/api/cards').then((r) => r.json()).then((j) => { CARDS = j.cards; UNITS = j.units || []; LABELS = j.labels; NMRBOX = j.nmr_box || NMRBOX; applyLang(); route(); });
 
 $('#modelTest').onclick = async () => {
   $('#modelTestOut').textContent = T('Περιμένετε (έως 3 λεπτά την πρώτη φορά)…', 'Wait (up to 3 minutes the first time)…');

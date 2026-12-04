@@ -69,3 +69,7 @@ blockquote { margin:10px 0; padding-left:12px; border-left:3px solid var(--line)
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qchip { border-color:hsl(var(--hue) 30% 38%); background:hsl(var(--hue) 28% 20%); color:hsl(var(--hue) 50% 88%); } :root:not([data-theme="light"]) .qchip:hover { background:hsl(var(--hue) 30% 28%); } :root:not([data-theme="light"]) .qchip.on { background:hsl(var(--hue) 55% 62%); color:#101418; } }
 .qanswer { margin-top:12px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:8px; }
 .qanswer h3 { margin:.1em 0 .4em; }
+
+.introbox { margin: 18px 0; }
+.introbox h2 { font-size: 1.05rem; margin: 0 0 8px; }
+.introbox iframe { width: 100%; height: clamp(330px, 66vw, 620px); border: 1px solid var(--line, #d9dde5); border-radius: 10px; background: transparent; display: block; }

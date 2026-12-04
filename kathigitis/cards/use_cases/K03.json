@@ -1,0 +1,93 @@
+{
+ "id": "K03",
+ "spec_id": "K03",
+ "title_en": "No cloning: why a qubit cannot be copied",
+ "title_el": "Μη αντιγραφή: γιατί δεν αντιγράφεται ένα qubit",
+ "pillar": "communication",
+ "level": "L3",
+ "mode": "H",
+ "student_asks_en": "Why can't someone just copy the qubit?",
+ "student_asks_el": "Γιατί δεν μπορεί κάποιος απλώς να αντιγράψει το qubit;",
+ "keywords": [
+  "no-cloning",
+  "no cloning",
+  "clone",
+  "copy",
+  "αντιγραφή",
+  "αντιγράφω",
+  "αντίγραφο",
+  "κλωνοποίηση",
+  "quantum money",
+  "κβαντικό χρήμα",
+  "κατάσκοπος",
+  "spy",
+  "eavesdropper",
+  "ασφάλεια κλειδιού"
+ ],
+ "recipe_id": "K03",
+ "params_default": {
+  "inputs": [
+   "|0⟩",
+   "|1⟩",
+   "|+⟩"
+  ]
+ },
+ "circuit": [
+  {
+   "g": "H",
+   "q": 0
+  },
+  {
+   "g": "CNOT",
+   "c": 0,
+   "t": 1
+  }
+ ],
+ "variants": {
+  "|0⟩": [
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   }
+  ],
+  "|1⟩": [
+   {
+    "g": "X",
+    "q": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   }
+  ],
+  "|+⟩": [
+   {
+    "g": "H",
+    "q": 0
+   },
+   {
+    "g": "CNOT",
+    "c": 0,
+    "t": 1
+   }
+  ]
+ },
+ "expected": "|0⟩: |00⟩ 100%; |1⟩: |11⟩ 100%; |+⟩: |00⟩ 50%, |11⟩ 50%",
+ "facts": [
+  {
+   "el": "Επικάλυψη του αποτελέσματος με τα δύο ιδανικά αντίγραφα: |0⟩ 100%, |1⟩ 100%, |+⟩ 50%.",
+   "en": "Overlap of the output with the two ideal copies: |0⟩ 100%, |1⟩ 100%, |+⟩ 50%."
+  }
+ ],
+ "teaches_en": "A CNOT copier copies |0⟩ and |1⟩ correctly but not a superposition; this is why a spy leaves traces on a quantum key.",
+ "teaches_el": "Ένας αντιγραφέας CNOT αντιγράφει σωστά το |0⟩ και το |1⟩, αλλά όχι μια υπέρθεση: αυτός είναι ο λόγος που ένας κατάσκοπος αφήνει ίχνη σε ένα κβαντικό κλειδί.",
+ "limit_en": "This shows that this copier fails; the general theorem needs a proof, not a demo. A Bell-type result on NMR is an ensemble of correlations (see the NMR box).",
+ "limit_el": "Δείχνει ότι αυτός ο αντιγραφέας αποτυγχάνει· το γενικό θεώρημα θέλει απόδειξη, όχι επίδειξη. Το αποτέλεσμα τύπου Bell στο NMR είναι συσχετίσεις συνόλου (πλαίσιο NMR).",
+ "nmr_box": true,
+ "next": "C07",
+ "references": [
+  "Wootters, Zurek, Nature 299, 802 (1982)"
+ ]
+}
