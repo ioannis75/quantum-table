@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.ioannis75/nmr-lab",
+  "title": "NTUA two-qubit NMR quantum lab",
+  "description": "Run circuits on a real two-qubit NMR quantum computer, with simulators and an AI professor.",
+  "version": "1.0.0",
+  "websiteUrl": "https://dark-owl.boxd.sh",
+  "repository": { "url": "https://github.com/ioannis75/quantum-table", "source": "github", "subfolder": "kathigitis" },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://dark-owl.boxd.sh/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. 'Bearer <personal API token>' from the site's Sign in page; needed only for the real machine.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

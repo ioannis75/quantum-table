@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Professor</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="For AI assistants (llms.txt)">
+<link rel="mcp-server" href="/.well-known/mcp.json">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">El Professor <span class="muted">· NMR 2 qubit</span></a>
+  <nav>
+    <a id="navPortal" href="/" data-el="← Κύκλωμα &amp; εργασίες" data-en="← Circuit &amp; jobs">← Κύκλωμα &amp; εργασίες</a>
+    <a href="#home" data-el="Αρχική" data-en="Home">Αρχική</a>
+    <a href="#learn" data-el="Μαθήματα" data-en="Lessons">Μαθήματα</a>
+    <a href="#how" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</a>
+    <a href="#ladder" data-el="Η σκάλα" data-en="The ladder">Η σκάλα</a>
+    <a href="#exp" data-el="Πειράματα" data-en="Experiments">Πειράματα</a>
+    <a href="#ask" data-el="Ρώτα τον Καθηγητή" data-en="Ask the professor">Ρώτα τον Καθηγητή</a>
+    <a href="#limits" data-el="Όρια" data-en="Limits">Όρια</a>
+    <a href="#sims" data-el="Προσομοιωτές" data-en="Simulators">Προσομοιωτές</a>
+    <a href="#teacher" data-el="Διδάσκων" data-en="Instructor">Διδάσκων</a>
+    <a href="#ai" data-el="Για AI" data-en="For AI">Για AI</a>
+    <a href="#account" id="navMe" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a>
+  </nav>
+  <button id="langBtn" class="btn small" type="button">EN</button>
+</header>
+
+<main>
+<section id="home" class="page">
+  <h1 data-el="Ένας κβαντικός υπολογιστής δύο qubit, στο εργαστήριο" data-en="A two-qubit quantum computer, in the lab">Ένας κβαντικός υπολογιστής δύο qubit, στο εργαστήριο</h1>
+  <p class="lede" data-el="Τα qubit είναι δύο πυρήνες σε ένα μόριο (¹H και ³¹P του διμεθυλοφωσφίτη), σε θερμοκρασία δωματίου, μέσα σε έναν μόνιμο μαγνήτη. Οι πύλες είναι παλμοί ραδιοσυχνοτήτων και η ανάγνωση είναι το σήμα όλων των μορίων μαζί." data-en="The qubits are two nuclei in one molecule (¹H and ³¹P of dimethyl phosphite), at room temperature, inside a permanent magnet. Gates are radio-frequency pulses and the readout is the signal of all molecules together.">Τα qubit είναι δύο πυρήνες σε ένα μόριο (¹H και ³¹P του διμεθυλοφωσφίτη), σε θερμοκρασία δωματίου, μέσα σε έναν μόνιμο μαγνήτη. Οι πύλες είναι παλμοί ραδιοσυχνοτήτων και η ανάγνωση είναι το σήμα όλων των μορίων μαζί.</p>
+  <div id="today"></div>
+  <div class="actions">
+    <a class="btn primary" href="#ladder" data-el="Ξεκίνα από την αρχή" data-en="Start from the beginning">Ξεκίνα από την αρχή</a>
+    <a class="btn" href="#ask" data-el="Ρώτα τον Καθηγητή" data-en="Ask the professor">Ρώτα τον Καθηγητή</a>
+    <a class="btn" href="#exp" data-el="Δες όλα τα πειράματα" data-en="See all experiments">Δες όλα τα πειράματα</a>
+  </div>
+  <div id="cloud" class="cloud"></div>
+  <p class="note" data-el="Πηγή κειμένων: Ι. Θεοδώνης, «Από τα bits στα qubits», 21ο Πανελλήνιο Συνέδριο ΕΕΦ (2026)." data-en="Text source: I. Theodonis, «Από τα bits στα qubits», 21st Panhellenic Conference of the Hellenic Physical Society (2026).">Πηγή κειμένων: Ι. Θεοδώνης, «Από τα bits στα qubits», 21ο Πανελλήνιο Συνέδριο ΕΕΦ (2026).</p>
+</section>
+
+<section id="learn" class="page" hidden>
+  <h2 data-el="Μαθήματα" data-en="Lessons">Μαθήματα</h2>
+  <p class="muted" data-el="Μικρά μαθήματα των λίγων λεπτών, σε ενότητες. Πατάς «Το κατάλαβα» και προχωράς. Η πρόοδος μένει σε αυτόν τον browser." data-en="Short lessons of a few minutes, in units. Press “Got it” and move on. Your progress stays in this browser.">Μικρά μαθήματα των λίγων λεπτών, σε ενότητες. Πατάς «Το κατάλαβα» και προχωράς. Η πρόοδος μένει σε αυτόν τον browser.</p>
+  <div id="unitList"></div>
+  <p><button id="resetProgress" class="btn small" type="button" data-el="Μηδένισε την πρόοδο" data-en="Reset my progress">Μηδένισε την πρόοδο</button></p>
+</section>
+
+<section id="how" class="page" hidden>
+  <h2 data-el="Πώς δουλεύει: πέντε βήματα" data-en="How it works: five steps">Πώς δουλεύει: πέντε βήματα</h2>
+  <ol class="steps">
+    <li><b>Spin.</b> <span data-el="Κάθε πυρήνας ¹H ή ³¹P είναι ένας μικροσκοπικός μαγνήτης (§9.1)." data-en="Each ¹H or ³¹P nucleus is a tiny magnet (§9.1).">Κάθε πυρήνας ¹H ή ³¹P είναι ένας μικροσκοπικός μαγνήτης (§9.1).</span></li>
+    <li><b data-el="Πεδίο." data-en="Field.">Πεδίο.</b> <span data-el="Στο πεδίο ≈ 0,65 T τα σπιν μεταπίπτουν· «πάνω» και «κάτω» είναι το 0 και το 1." data-en="In the ≈ 0.65 T field the spins precess; 'up' and 'down' are 0 and 1.">Στο πεδίο ≈ 0,65 T τα σπιν μεταπίπτουν· «πάνω» και «κάτω» είναι το 0 και το 1.</span></li>
+    <li><b data-el="Παλμός = στροφή." data-en="Pulse = rotation.">Παλμός = στροφή.</b> <span data-el="Ένας παλμός ραδιοσυχνοτήτων στρέφει το βέλος της σφαίρας Bloch: μια πύλη ενός qubit (§9.3)." data-en="An RF pulse rotates the Bloch arrow: a one-qubit gate (§9.3).">Ένας παλμός ραδιοσυχνοτήτων στρέφει το βέλος της σφαίρας Bloch: μια πύλη ενός qubit (§9.3).</span></li>
+    <li><b data-el="Σύζευξη J = πύλη δύο qubit." data-en="J coupling = two-qubit gate.">Σύζευξη J = πύλη δύο qubit.</b> <span data-el="Ελεύθερη εξέλιξη 1/(2J) ≈ 717 μs δίνει μια CZ (§6.3)." data-en="Free evolution for 1/(2J) ≈ 717 μs gives a CZ (§6.3).">Ελεύθερη εξέλιξη 1/(2J) ≈ 717 μs δίνει μια CZ (§6.3).</span></li>
+    <li><b data-el="Ανάγνωση." data-en="Readout.">Ανάγνωση.</b> <span data-el="Το πηνίο μετρά τη μέση μαγνήτιση όλων των μορίων· η τομογραφία δίνει τον πίνακα πυκνότητας (§9.5)." data-en="The coil measures the average magnetisation of all molecules; tomography gives the density matrix (§9.5).">Το πηνίο μετρά τη μέση μαγνήτιση όλων των μορίων· η τομογραφία δίνει τον πίνακα πυκνότητας (§9.5).</span></li>
+  </ol>
+  <div class="honest">
+    <b data-el="Με ειλικρίνεια" data-en="Honestly">Με ειλικρίνεια</b>
+    <p data-el="Η αρχική κατάσταση είναι ψευδοκαθαρή, οι μετρήσεις είναι μέσοι όροι συνόλου και η πιστότητα είναι περίπου 0,8–0,9." data-en="The initial state is pseudo-pure, measurements are ensemble averages, and the fidelity is about 0.8–0.9.">Η αρχική κατάσταση είναι ψευδοκαθαρή, οι μετρήσεις είναι μέσοι όροι συνόλου και η πιστότητα είναι περίπου 0,8–0,9.</p>
+  </div>
+</section>
+
+<section id="ladder" class="page" hidden>
+  <h2 data-el="Η σκάλα: από L0 έως L4" data-en="The ladder: L0 to L4">Η σκάλα: από L0 έως L4</h2>
+  <div id="ladderList"></div>
+</section>
+
+<section id="exp" class="page" hidden>
+  <h2 data-el="Πειράματα" data-en="Experiments">Πειράματα</h2>
+  <div class="filters">
+    <select id="fPillar" aria-label="pillar"></select>
+    <select id="fEngine" aria-label="engine"></select>
+  </div>
+  <div id="cardGrid" class="grid"></div>
+</section>
+
+<section id="card" class="page" hidden>
+  <a href="#exp" class="muted" data-el="← Πειράματα" data-en="← Experiments">← Πειράματα</a>
+  <div id="cardBody"></div>
+</section>
+
+<section id="ask" class="page" hidden>
+  <h2 data-el="Ρώτα τον Καθηγητή" data-en="Ask the professor">Ρώτα τον Καθηγητή</h2>
+  <form id="askForm" class="ask">
+    <textarea id="askText" rows="3" required data-ph-el="π.χ. Τι είναι η σύμπλεξη και πώς τη βλέπω στο μηχάνημα;" data-ph-en="e.g. What is entanglement and how do I see it on the machine?" placeholder="π.χ. Τι είναι η σύμπλεξη και πώς τη βλέπω στο μηχάνημα;"></textarea>
+    <button class="btn primary" type="submit" data-el="Ρώτα" data-en="Ask">Ρώτα</button>
+  </form>
+  <div id="planBox" class="plan" hidden></div>
+  <div id="answerBox" class="answer" hidden></div>
+</section>
+
+<section id="limits" class="page" hidden>
+  <h2 data-el="Τι δεν γίνεται με δύο qubit" data-en="What two qubits cannot do">Τι δεν γίνεται με δύο qubit</h2>
+  <ul class="plain">
+    <li data-el="Δεν κλιμακώνεται: το σήμα πέφτει ως n/2ⁿ (§12)." data-en="It does not scale: the signal falls as n/2ⁿ (§12).">Δεν κλιμακώνεται: το σήμα πέφτει ως n/2ⁿ (§12).</li>
+    <li data-el="Μετρήσεις συνόλου: καμία μέτρηση στη μέση του κυκλώματος, άρα ούτε διόρθωση σφαλμάτων με μετρήσεις (§12)." data-en="Ensemble measurements: no mid-circuit measurement, so no measurement-based error correction (§12).">Μετρήσεις συνόλου: καμία μέτρηση στη μέση του κυκλώματος, άρα ούτε διόρθωση σφαλμάτων με μετρήσεις (§12).</li>
+    <li data-el="Σύμπλεξη με αστερίσκο: η φυσική κατάσταση του δείγματος είναι διαχωρίσιμη (§9.4, §12)." data-en="Entanglement with an asterisk: the sample's physical state is separable (§9.4, §12).">Σύμπλεξη με αστερίσκο: η φυσική κατάσταση του δείγματος είναι διαχωρίσιμη (§9.4, §12).</li>
+    <li data-el="Toffoli, GHZ, Shor, QFT πάνω από 2 qubit: μόνο στον προσομοιωτή (επόμενη βαθμίδα: L4)." data-en="Toffoli, GHZ, Shor, QFT beyond 2 qubits: simulator only (next rung: L4).">Toffoli, GHZ, Shor, QFT πάνω από 2 qubit: μόνο στον προσομοιωτή (επόμενη βαθμίδα: L4).</li>
+  </ul>
+</section>
+
+<section id="sims" class="page" hidden>
+  <h2 data-el="Προσομοιωτές" data-en="Simulators">Προσομοιωτές</h2>
+  <dl class="plain">
+    <dt>Qiskit Aer (ideal simulator)</dt>
+    <dd data-el="Ιδανικός προσομοιωτής χωρίς θόρυβο, για οποιοδήποτε κύκλωμα· και για τρία qubit." data-en="Ideal simulator without noise, for any circuit, including three qubits.">Ιδανικός προσομοιωτής χωρίς θόρυβο, για οποιοδήποτε κύκλωμα· και για τρία qubit.</dd>
+    <dt>NMR simulation with noise (Θεοδώνης, «Από τα bits στα qubits»)</dt>
+    <dd data-el="Πίνακας πυκνότητας με T1, T2*, σφάλμα πλάτους παλμών, σφάλμα προετοιμασίας και ανάγνωσης, και τομογραφία με θόρυβο. Αναπαράγει τις πιστότητες του κατασκευαστή (Deutsch 0,86 / 0,90, Grover 0,80 / 0,86)." data-en="Density matrix with T1, T2*, pulse amplitude error, prep-and-readout error and noisy tomography. Reproduces the vendor fidelities (Deutsch 0.86 / 0.90, Grover 0.80 / 0.86).">Πίνακας πυκνότητας με T1, T2*, σφάλμα πλάτους παλμών, σφάλμα προετοιμασίας και ανάγνωσης, και τομογραφία με θόρυβο. Αναπαράγει τις πιστότητες του κατασκευαστή (Deutsch 0,86 / 0,90, Grover 0,80 / 0,86).</dd>
+  </dl>
+</section>
+
+<section id="teacher" class="page" hidden>
+  <h2 data-el="Για τον διδάσκοντα" data-en="For the instructor">Για τον διδάσκοντα</h2>
+  <pre id="health" class="mono">…</pre>
+  <p><button class="btn" type="button" id="modelTest" data-el="Δοκιμή μοντέλου" data-en="Test the model">Δοκιμή μοντέλου</button> <span id="modelTestOut" class="muted"></span></p>
+  <p data-el="Οι ερωτήσεις και οι απαντήσεις γράφονται στο out/professor_log.jsonl (χωρίς ονόματα). Νέα κάρτα: προσθήκη στο cards/cards.json." data-en="Questions and answers are logged to out/professor_log.jsonl (no names). New card: add it to cards/cards.json.">Οι ερωτήσεις και οι απαντήσεις γράφονται στο out/professor_log.jsonl (χωρίς ονόματα). Νέα κάρτα: προσθήκη στο cards/cards.json.</p>
+  <h3 data-el="Προσωπικοί σύνδεσμοι" data-en="Personal links">Προσωπικοί σύνδεσμοι</h3>
+  <p class="muted" data-el="Φτιάξε έναν σύνδεσμο για κάθε μαθητή ή συνάδελφο. Όταν τον ανοίξει, ο φυλλομετρητής του θυμάται ποιος είναι (cookie), χωρίς κωδικό και χωρίς σύνδεση με Google ή GitHub. Χρειάζεται το κλειδί ομάδας (TEAM_TOKEN από το .env)." data-en="Make one link per student or colleague. When they open it, their browser remembers who they are (a cookie), with no password and no Google or GitHub sign-in. Needs the team token (TEAM_TOKEN from .env).">Φτιάξε έναν σύνδεσμο για κάθε μαθητή ή συνάδελφο. Όταν τον ανοίξει, ο φυλλομετρητής του θυμάται ποιος είναι (cookie), χωρίς κωδικό και χωρίς σύνδεση με Google ή GitHub. Χρειάζεται το κλειδί ομάδας (TEAM_TOKEN από το .env).</p>
+  <p><input id="admTok" type="password" autocomplete="off" data-ph-el="κλειδί ομάδας (TEAM_TOKEN)" data-ph-en="team token (TEAM_TOKEN)" placeholder="κλειδί ομάδας (TEAM_TOKEN)"> <button class="btn small" type="button" id="linkShow" data-el="Δες τους συνδέσμους" data-en="Show links">Δες τους συνδέσμους</button></p>
+  <p><input id="linkName" maxlength="60" data-ph-el="όνομα, π.χ. Μαρία Κ." data-ph-en="name, e.g. Maria K." placeholder="όνομα, π.χ. Μαρία Κ."> <input id="linkDays" type="number" min="0" max="3650" value="90" style="width:5em" aria-label="days"> <span class="muted" data-el="ημέρες (0 = χωρίς λήξη)" data-en="days (0 = no expiry)">ημέρες (0 = χωρίς λήξη)</span> <button class="btn primary" type="button" id="linkMake" data-el="Φτιάξε σύνδεσμο" data-en="Make link">Φτιάξε σύνδεσμο</button></p>
+  <p id="linkOut"></p>
+  <div id="linkList"></div>
+</section>
+<section id="ai" class="page" hidden>
+  <h2 data-el="Για βοηθούς AI" data-en="For AI assistants">Για βοηθούς AI</h2>
+  <p data-el="Ο βοηθός AI σου (Claude, ChatGPT, Gemini, Cursor…) μπορεί να χρησιμοποιήσει το εργαστήριο: να διαβάσει τις κάρτες, να προσομοιώσει κυκλώματα, να ρωτήσει τον Καθηγητή και να στείλει κύκλωμα στο πραγματικό μηχάνημα NMR. Πρόσθεσε τη διεύθυνση MCP παρακάτω στον βοηθό σου." data-en="Your AI assistant (Claude, ChatGPT, Gemini, Cursor…) can use the lab: read the cards, simulate circuits, ask the professor and send a circuit to the real NMR machine. Add the MCP address below to your assistant.">Ο βοηθός AI σου (Claude, ChatGPT, Gemini, Cursor…) μπορεί να χρησιμοποιήσει το εργαστήριο: να διαβάσει τις κάρτες, να προσομοιώσει κυκλώματα, να ρωτήσει τον Καθηγητή και να στείλει κύκλωμα στο πραγματικό μηχάνημα NMR. Πρόσθεσε τη διεύθυνση MCP παρακάτω στον βοηθό σου.</p>
+  <p><b>MCP:</b> <code id="mcpUrl">/mcp</code> <button class="btn" type="button" id="mcpCopy" data-el="Αντιγραφή" data-en="Copy">Αντιγραφή</button></p>
+  <dl id="aiHow"></dl>
+  <p class="muted" data-el="Χωρίς κλειδί: κάρτες, προσομοιωτές και λίγες απαντήσεις του μοντέλου τη μέρα. Για το πραγματικό μηχάνημα: σύνδεση και προσωπικό κλειδί API (σελίδα Σύνδεση)." data-en="Without a key: cards, simulators and a few model answers a day. For the real machine: sign in and make a personal API token (Sign in page).">Χωρίς κλειδί: κάρτες, προσομοιωτές και λίγες απαντήσεις του μοντέλου τη μέρα. Για το πραγματικό μηχάνημα: σύνδεση και προσωπικό κλειδί API (σελίδα Σύνδεση).</p>
+  <p><a href="/llms.txt">llms.txt</a> · <a href="/.well-known/mcp.json">server card</a> · <a href="/docs">OpenAPI</a></p>
+</section>
+
+<section id="account" class="page" hidden>
+  <h2 data-el="Λογαριασμός" data-en="Account">Λογαριασμός</h2>
+  <div id="meBox" class="muted">…</div>
+  <div id="loginBox" hidden>
+    <p data-el="Οι κάρτες, τα σχέδια και οι προσομοιωτές είναι ελεύθερα για όλους. Οι απαντήσεις του τοπικού μοντέλου και οι εκτελέσεις στο πραγματικό μηχάνημα θέλουν σύνδεση μετά από λίγες δωρεάν." data-en="Cards, plans and simulators are free for everyone. Answers from the local model and runs on the real machine need a sign-in after a few free ones.">Οι κάρτες, τα σχέδια και οι προσομοιωτές είναι ελεύθερα για όλους. Οι απαντήσεις του τοπικού μοντέλου και οι εκτελέσεις στο πραγματικό μηχάνημα θέλουν σύνδεση μετά από λίγες δωρεάν.</p>
+    <p id="providerBtns"></p>
+  </div>
+  <div id="tokenBox" hidden>
+    <h3 data-el="Κλειδιά API για πράκτορες" data-en="API tokens for agents">Κλειδιά API για πράκτορες</h3>
+    <p class="muted" data-el="Για δικά σου προγράμματα ή πράκτορες AI. Μοιράζονται το ημερήσιο όριό σου. Οδηγίες: /api/agents" data-en="For your own scripts or AI agents. They share your daily limit. How to use: /api/agents">Για δικά σου προγράμματα ή πράκτορες AI. Μοιράζονται το ημερήσιο όριό σου. Οδηγίες: /api/agents</p>
+    <p><input id="tokLabel" maxlength="60" data-ph-el="όνομα, π.χ. my-agent" data-ph-en="name, e.g. my-agent" placeholder="όνομα, π.χ. my-agent"> <button class="btn" type="button" id="tokMake" data-el="Νέο κλειδί" data-en="New token">Νέο κλειδί</button></p>
+    <pre id="tokNew" class="mono" hidden></pre>
+    <ul id="tokList"></ul>
+    <p><a class="btn" href="/auth/logout" data-el="Αποσύνδεση" data-en="Sign out">Αποσύνδεση</a></p>
+  </div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+<script src="/static/links.js"></script>
+<script>document.getElementById("navPortal").href="http://"+location.hostname+":8000/";</script>
+</body>
+</html>

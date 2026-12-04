@@ -1,0 +1,46 @@
+# El Professor on the SpinQ portal PC. Edit, then restart start.bat.
+DEPLOY=lan
+PORT=8090
+# The SpinQ portal on this same PC. Hardware jobs go through its queue as user "kathigitis".
+SPINQ_PORTAL_URL=http://127.0.0.1:8000
+# true = students can send a circuit to the machine after a passing simulation. false = simulators only.
+HARDWARE_ENABLED=true
+# Only if the portal's config.json has "tokens":
+# SPINQ_PORTAL_TOKEN=
+# Local model through Ollama (optional). If this exact model is not installed, the app uses another installed small model (qwen3:4b, ...).
+OLLAMA_MODEL=qwen3:1.7b
+OLLAMA_TIMEOUT=180
+# A stronger PC on the same network running Ollama, tried first (optional):
+# OLLAMA_URL=http://192.168.1.50:11434
+
+# ---- Who may ask (see AGENTS.md) ----
+# LIMITS=off (for now): nobody is refused; answers and machine runs are only counted.
+# LIMITS=on brings back the daily quotas below. Personal links: page "Διδάσκων", or: python make_link.py "Name" [days]
+LIMITS=off
+# Free model answers a day for a guest (per browser and per address). Cards and simulators are always free.
+FREE_QUESTIONS=5
+# ...and for all guests together behind one network address (a classroom on eduroam often shares one).
+FREE_PER_ADDRESS=40
+# Model answers a day for a signed-in user (a "better answer" counts 3, a SpinQ run 5).
+USER_DAILY_QUOTA=60
+# DEMO_KEY (hidden page /demo/<key>) and TEAM_TOKEN (Bearer token, no limit) are made on first start
+# and added below automatically. To change them, edit them here and restart.
+# The address people use to reach this PC (needed for sign-in redirects):
+# PUBLIC_URL=http://<lab-pc-address>:8090
+# Sign-in buttons appear only for the ones filled in. Callback: <PUBLIC_URL>/auth/<google|github|institution>/callback
+# GITHUB_CLIENT_ID=
+# GITHUB_CLIENT_SECRET=
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=
+# NTUA / eduGAIN (any OpenID Connect provider, e.g. a university SSO or an eduGAIN proxy):
+# INSTITUTION_ISSUER=https://sso.example.gr/realms/ntua
+# INSTITUTION_LABEL=ΕΜΠ / eduGAIN
+# INSTITUTION_CLIENT_ID=
+# INSTITUTION_CLIENT_SECRET=
+# A bigger model for the "better answer" button (needs ~3 GB free RAM; unloaded 5 min after use):
+OLLAMA_MODEL_BIG=qwen3:4b
+# ---- Public front (Boxd) for AI assistants and the public site ----
+# This PC connects OUT to the front and does its hardware runs and model answers; nothing here is opened to the internet.
+# Both values come from the front's setup (boxd/front.sh). Leave empty to stay LAN-only.
+# RELAY_URL=https://<front>.boxd.sh
+# LAB_LINK_TOKEN=

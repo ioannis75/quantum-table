@@ -1,0 +1,10 @@
+fastapi>=0.162.5
+uvicorn==0.54.0
+httpx>=0.28.1
+numpy>=2.2.6
+pydantic>=2
+pytest==9.2.0
+# Optional: Qiskit Aer. Without it the numpy engine gives the same ideal results for 2 qubits;
+# the 3-qubit L4 demo needs Aer.
+qiskit==2.6.2
+qiskit-aer==0.18.2

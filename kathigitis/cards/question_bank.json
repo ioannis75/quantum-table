@@ -1,0 +1,827 @@
+{
+ "meta": {
+  "title_en": "What people ask most about quantum computing",
+  "title_el": "Τι ρωτούν οι περισσότεροι για τον κβαντικό υπολογισμό",
+  "method_en": "Ranked by monthly Google searches in the US (Serpstat via Treg, 3 Dec 2026) for the closest search phrase. Questions without a number were seen in Google 'People also ask', related searches or FAQ pages, and are listed after the measured ones. The Greek market is much smaller; the only Greek figures are marked. Questions and answers are our own wording; no source text is copied.",
+  "method_el": "Σειρά με βάση τις μηνιαίες αναζητήσεις στο Google στις ΗΠΑ (Serpstat μέσω Treg, 3 Δεκ 2026) για την πλησιέστερη φράση αναζήτησης. Οι ερωτήσεις χωρίς αριθμό εμφανίστηκαν στα «Οι άνθρωποι ρωτούν επίσης», στις σχετικές αναζητήσεις ή σε σελίδες FAQ και μπαίνουν μετά τις μετρημένες. Η ελληνική αγορά είναι πολύ μικρότερη· μόνο τα λίγα ελληνικά νούμερα σημειώνονται. Ερωτήσεις και απαντήσεις είναι δική μας διατύπωση· δεν αντιγράφεται κείμενο πηγών.",
+  "groups": {
+   "basics": [
+    "Βασικά",
+    "Basics"
+   ],
+   "physics": [
+    "Φυσική",
+    "Physics"
+   ],
+   "real": [
+    "Πραγματικότητα",
+    "Reality check"
+   ],
+   "security": [
+    "Ασφάλεια",
+    "Security"
+   ],
+   "use": [
+    "Χρήσεις",
+    "Uses"
+   ],
+   "start": [
+    "Να ξεκινήσω",
+    "Getting started"
+   ],
+   "money": [
+    "Χρήμα και διαφήμιση",
+    "Money and hype"
+   ]
+  }
+ },
+ "questions": [
+  {
+   "group": "money",
+   "q_en": "Should I buy quantum computing stocks?",
+   "q_el": "Να αγοράσω μετοχές κβαντικών υπολογιστών;",
+   "volume": 33100,
+   "proxy": "quantum computing stocks",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q09"
+   ],
+   "a_en": "I cannot give financial advice. I can show you how to tell hype from results: how many qubits, how good they are, whether errors are corrected.",
+   "a_el": "Δεν δίνω οικονομικές συμβουλές. Μπορώ να σου δείξω πώς ξεχωρίζεις τη διαφήμιση από τα αποτελέσματα: πόσα qubit, πόσο καλά, αν διορθώνονται τα λάθη.",
+   "id": "Q01",
+   "rank": 1
+  },
+  {
+   "group": "basics",
+   "q_en": "What is quantum computing?",
+   "q_el": "Τι είναι ο κβαντικός υπολογισμός;",
+   "volume": 27100,
+   "proxy": "what is quantum computing",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q01",
+    "B00"
+   ],
+   "a_en": "Computing with qubits: tiny physical systems that follow quantum rules. A program steers them so that wrong answers cancel and the right one becomes likely; then you measure.",
+   "a_el": "Υπολογισμός με qubit: μικρά φυσικά συστήματα που ακολουθούν κβαντικούς κανόνες. Το πρόγραμμα τα κατευθύνει ώστε οι λάθος απαντήσεις να σβήνουν και η σωστή να γίνεται πιθανή· μετά μετράς.",
+   "id": "Q02",
+   "rank": 2
+  },
+  {
+   "group": "physics",
+   "q_en": "What is quantum mechanics?",
+   "q_el": "Τι είναι η κβαντική μηχανική;",
+   "volume": 22200,
+   "proxy": "what is quantum mechanics",
+   "evidence": "volume",
+   "volume_el": 880,
+   "cards": [
+    "Q02"
+   ],
+   "a_en": "The rulebook of atoms, electrons and light: energy in portions, results as probabilities, waves that interfere. Quantum computing uses those rules to process information.",
+   "a_el": "Οι κανόνες των ατόμων, των ηλεκτρονίων και του φωτός: ενέργεια σε μερίδες, αποτελέσματα ως πιθανότητες, κύματα που συμβάλλουν. Ο κβαντικός υπολογισμός τους χρησιμοποιεί για να επεξεργάζεται πληροφορία.",
+   "id": "Q03",
+   "rank": 3
+  },
+  {
+   "group": "real",
+   "q_en": "Which companies and technologies build quantum computers?",
+   "q_el": "Ποιες εταιρείες και τεχνολογίες φτιάχνουν κβαντικούς υπολογιστές;",
+   "volume": 18100,
+   "proxy": "ibm quantum computer",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "N07",
+    "Q03"
+   ],
+   "a_en": "Several platforms compete: superconducting circuits, trapped ions, neutral atoms, photons and nuclei (NMR, like ours). None has clearly won yet.",
+   "a_el": "Ανταγωνίζονται πολλές πλατφόρμες: υπεραγώγιμα κυκλώματα, παγιδευμένα ιόντα, ουδέτερα άτομα, φωτόνια και πυρήνες (NMR, όπως το δικό μας). Καμία δεν έχει επικρατήσει ακόμα.",
+   "id": "Q04",
+   "rank": 4
+  },
+  {
+   "group": "security",
+   "q_en": "What is post-quantum cryptography?",
+   "q_el": "Τι είναι η μετα-κβαντική κρυπτογράφηση;",
+   "volume": 8100,
+   "proxy": "post quantum cryptography",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q05"
+   ],
+   "a_en": "New encryption that ordinary computers can run and that a future quantum computer should not break. NIST standardised the first algorithms in August 2024.",
+   "a_el": "Νέα κρυπτογράφηση που τρέχει σε συνηθισμένους υπολογιστές και δεν θα έπρεπε να σπάει ένας μελλοντικός κβαντικός. Το NIST τυποποίησε τους πρώτους αλγορίθμους τον Αύγουστο του 2024.",
+   "id": "Q05",
+   "rank": 5
+  },
+  {
+   "group": "basics",
+   "q_en": "What is superposition?",
+   "q_el": "Τι είναι η υπέρθεση;",
+   "volume": 4400,
+   "proxy": "what is superposition",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "B00"
+   ],
+   "a_en": "A qubit's state is a recipe of amplitudes for 0 and 1, not a hidden 0 or 1. When you measure it you always get one result, with probabilities set by the recipe.",
+   "a_el": "Η κατάσταση ενός qubit είναι μια «συνταγή» πλατών για το 0 και το 1, όχι ένα κρυμμένο 0 ή 1. Όταν μετρήσεις παίρνεις πάντα ένα αποτέλεσμα, με πιθανότητες που ορίζει η συνταγή.",
+   "id": "Q06",
+   "rank": 6
+  },
+  {
+   "group": "basics",
+   "q_en": "What is quantum entanglement?",
+   "q_el": "Τι είναι η κβαντική σύμπλεξη;",
+   "volume": 4400,
+   "proxy": "what is quantum entanglement",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "B01",
+    "Q07"
+   ],
+   "a_en": "Two qubits whose joint state cannot be split into two separate states. Each result alone is random, but the two results match in a way no classical pair can copy.",
+   "a_el": "Δύο qubit με κοινή κατάσταση που δεν χωρίζεται σε δύο ξεχωριστές. Κάθε αποτέλεσμα μόνο του είναι τυχαίο, αλλά τα δύο ταιριάζουν με τρόπο που κανένα κλασικό ζευγάρι δεν αντιγράφει.",
+   "id": "Q07",
+   "rank": 7
+  },
+  {
+   "group": "basics",
+   "q_en": "How does a quantum computer work?",
+   "q_el": "Πώς λειτουργεί ένας κβαντικός υπολογιστής;",
+   "volume": 3600,
+   "proxy": "how does a quantum computer work",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q01",
+    "B15"
+   ],
+   "a_en": "Prepare the qubits, apply a short sequence of gates, then measure. The gates make wrong answers cancel and the right answer likely. You read ordinary 0s and 1s.",
+   "a_el": "Ετοιμάζεις τα qubit, εφαρμόζεις σύντομη σειρά πυλών και μετράς. Οι πύλες κάνουν τις λάθος απαντήσεις να σβήνουν και τη σωστή πιθανή. Διαβάζεις συνηθισμένα 0 και 1.",
+   "id": "Q08",
+   "rank": 8
+  },
+  {
+   "group": "basics",
+   "q_en": "What is a qubit?",
+   "q_el": "Τι είναι το qubit;",
+   "volume": 2900,
+   "proxy": "what is a qubit",
+   "evidence": "volume",
+   "volume_el": 260,
+   "cards": [
+    "B00",
+    "N01"
+   ],
+   "a_en": "The quantum version of a bit: any two-level quantum system, such as the spin of a nucleus. It can be in a superposition of 0 and 1 until measured.",
+   "a_el": "Η κβαντική εκδοχή του bit: οποιοδήποτε κβαντικό σύστημα δύο καταστάσεων, π.χ. το spin ενός πυρήνα. Μπορεί να βρίσκεται σε υπέρθεση 0 και 1 μέχρι τη μέτρηση.",
+   "id": "Q09",
+   "rank": 9
+  },
+  {
+   "group": "physics",
+   "q_en": "What is Schrödinger's cat?",
+   "q_el": "Τι είναι η γάτα του Schrödinger;",
+   "volume": 2900,
+   "proxy": "what is schrodinger's cat",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q06"
+   ],
+   "a_en": "A thought experiment from 1935 showing how absurd it is to apply superposition to an everyday object. Real superpositions are tiny and fragile.",
+   "a_el": "Νοητικό πείραμα του 1935 που δείχνει πόσο παράλογο είναι να εφαρμόσεις υπέρθεση σε καθημερινό αντικείμενο. Οι πραγματικές υπερθέσεις είναι μικροσκοπικές και εύθραυστες.",
+   "id": "Q10",
+   "rank": 10
+  },
+  {
+   "group": "basics",
+   "q_en": "Quantum computing explained simply",
+   "q_el": "Ο κβαντικός υπολογισμός με απλά λόγια",
+   "volume": 2400,
+   "proxy": "quantum computing explained",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q01"
+   ],
+   "a_en": "A different way to compute, using qubits instead of bits. It helps with a few kinds of problems, not with everything.",
+   "a_el": "Ένας διαφορετικός τρόπος υπολογισμού, με qubit αντί για bit. Βοηθά σε λίγα είδη προβλημάτων, όχι σε όλα.",
+   "id": "Q11",
+   "rank": 11
+  },
+  {
+   "group": "physics",
+   "q_en": "What is quantum tunnelling?",
+   "q_el": "Τι είναι το φαινόμενο σήραγγας;",
+   "volume": 1600,
+   "proxy": "what is quantum tunneling",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q02"
+   ],
+   "a_en": "A particle can cross a barrier that would stop it classically. It helps the Sun shine, but a qubit does not need it.",
+   "a_el": "Ένα σωματίδιο μπορεί να περάσει φράγμα που κλασικά θα το σταματούσε. Βοηθά τον Ήλιο να λάμπει, αλλά ένα qubit δεν το χρειάζεται.",
+   "id": "Q12",
+   "rank": 12
+  },
+  {
+   "group": "use",
+   "q_en": "How are quantum computers related to AI?",
+   "q_el": "Τι σχέση έχουν οι κβαντικοί υπολογιστές με την τεχνητή νοημοσύνη;",
+   "volume": 1600,
+   "proxy": "quantum computing and ai",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q08"
+   ],
+   "a_en": "Different things: AI is software, a quantum computer is hardware. AI already helps tune qubits; a quantum boost for AI is not proven.",
+   "a_el": "Διαφορετικά πράγματα: η τεχνητή νοημοσύνη είναι λογισμικό, ο κβαντικός υπολογιστής υλικό. Η ΤΝ βοηθά ήδη στη ρύθμιση των qubit· κβαντική επιτάχυνση της ΤΝ δεν έχει αποδειχθεί.",
+   "id": "Q13",
+   "rank": 13
+  },
+  {
+   "group": "start",
+   "q_en": "Are there jobs in quantum computing?",
+   "q_el": "Υπάρχουν δουλειές στον κβαντικό υπολογισμό;",
+   "volume": 1600,
+   "proxy": "quantum computing jobs",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q10"
+   ],
+   "a_en": "Yes: physicists, hardware and electronics engineers, cryogenics specialists, algorithm and software developers, and people who explain it.",
+   "a_el": "Ναι: φυσικοί, μηχανικοί υλικού και ηλεκτρονικών, ειδικοί κρυογονικής, προγραμματιστές αλγορίθμων και λογισμικού, και άνθρωποι που τον εξηγούν.",
+   "id": "Q14",
+   "rank": 14
+  },
+  {
+   "group": "security",
+   "q_en": "What is Q-Day?",
+   "q_el": "Τι είναι η Q-Day;",
+   "volume": 1300,
+   "proxy": "what is q day",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q05"
+   ],
+   "a_en": "The day a quantum computer could break today's public-key encryption. It needs thousands of error-corrected qubits; none exists yet.",
+   "a_el": "Η ημέρα που ένας κβαντικός υπολογιστής θα μπορούσε να σπάσει τη σημερινή κρυπτογράφηση δημόσιου κλειδιού. Θέλει χιλιάδες qubit με διόρθωση σφαλμάτων· δεν υπάρχει ακόμα.",
+   "id": "Q15",
+   "rank": 15
+  },
+  {
+   "group": "real",
+   "q_en": "Do quantum computers exist?",
+   "q_el": "Υπάρχουν κβαντικοί υπολογιστές;",
+   "volume": 1000,
+   "proxy": "do quantum computers exist",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q03",
+    "N08"
+   ],
+   "a_en": "Yes, with a few to over a thousand noisy qubits. A general, error-corrected one does not exist yet. We have a real two-qubit one in the lab.",
+   "a_el": "Ναι, με από λίγα μέχρι πάνω από χίλια θορυβώδη qubit. Ένας γενικός, με διόρθωση σφαλμάτων, δεν υπάρχει ακόμα. Εμείς έχουμε έναν πραγματικό δύο qubit στο εργαστήριο.",
+   "id": "Q16",
+   "rank": 16
+  },
+  {
+   "group": "real",
+   "q_en": "Is quantum computing real?",
+   "q_el": "Είναι αληθινός ο κβαντικός υπολογισμός;",
+   "volume": 720,
+   "proxy": "is quantum computing real",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q03"
+   ],
+   "a_en": "The physics is real and the machines are real. What is still unproven is a broad, useful advantage over classical computers.",
+   "a_el": "Η φυσική είναι αληθινή και τα μηχανήματα είναι αληθινά. Αυτό που δεν έχει αποδειχθεί είναι ένα ευρύ, χρήσιμο πλεονέκτημα έναντι των κλασικών.",
+   "id": "Q17",
+   "rank": 17
+  },
+  {
+   "group": "real",
+   "q_en": "What does a quantum computer look like?",
+   "q_el": "Πώς μοιάζει ένας κβαντικός υπολογιστής;",
+   "volume": 720,
+   "proxy": "what does a quantum computer look like",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "N08",
+    "Q03"
+   ],
+   "a_en": "Large ones are a stack of cooling stages with wiring, hung in a cryostat. Ours is a desktop magnet with a small tube of liquid, at room temperature.",
+   "a_el": "Οι μεγάλοι είναι στοίβα σταδίων ψύξης με καλωδίωση, μέσα σε κρυοστάτη. Ο δικός μας είναι ένας επιτραπέζιος μαγνήτης με ένα σωληνάκι υγρού, σε θερμοκρασία δωματίου.",
+   "id": "Q18",
+   "rank": 18
+  },
+  {
+   "group": "start",
+   "q_en": "Is there a course to learn quantum computing?",
+   "q_el": "Υπάρχει μάθημα για τον κβαντικό υπολογισμό;",
+   "volume": 720,
+   "proxy": "quantum computing course",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q10",
+    "B11"
+   ],
+   "a_en": "Yes, right here: start with 'Meet the tools' and 'One qubit'. QWorld's QBook101 is a free open book (CC BY 4.0).",
+   "a_el": "Ναι, εδώ: ξεκίνα από τα «Γνώρισε τα εργαλεία» και «Ένα qubit». Το QBook101 της QWorld είναι ελεύθερο βιβλίο (CC BY 4.0).",
+   "id": "Q19",
+   "rank": 19
+  },
+  {
+   "group": "use",
+   "q_en": "Quantum computing vs AI: what is the difference?",
+   "q_el": "Κβαντικός υπολογιστής ή τεχνητή νοημοσύνη: ποια η διαφορά;",
+   "volume": 590,
+   "proxy": "quantum computing vs ai",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q08"
+   ],
+   "a_en": "AI learns patterns from data on ordinary chips. A quantum computer is new hardware that runs special algorithms. They are not the same, and not rivals.",
+   "a_el": "Η ΤΝ μαθαίνει μοτίβα από δεδομένα σε συνηθισμένα τσιπ. Ο κβαντικός υπολογιστής είναι νέο υλικό που τρέχει ειδικούς αλγορίθμους. Δεν είναι το ίδιο, ούτε ανταγωνιστές.",
+   "id": "Q20",
+   "rank": 20
+  },
+  {
+   "group": "use",
+   "q_en": "What are the applications of quantum computing?",
+   "q_el": "Ποιες είναι οι εφαρμογές του κβαντικού υπολογισμού;",
+   "volume": 590,
+   "proxy": "quantum computing applications",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q04"
+   ],
+   "a_en": "Most promising: simulating molecules and materials, some searches and optimisation, and, rarely, factoring huge numbers.",
+   "a_el": "Οι πιο ελπιδοφόρες: προσομοίωση μορίων και υλικών, κάποιες αναζητήσεις και βελτιστοποιήσεις, και σπάνια η παραγοντοποίηση τεράστιων αριθμών.",
+   "id": "Q21",
+   "rank": 21
+  },
+  {
+   "group": "real",
+   "q_en": "How much does a quantum computer cost?",
+   "q_el": "Πόσο κοστίζει ένας κβαντικός υπολογιστής;",
+   "volume": 480,
+   "proxy": "how much does a quantum computer cost",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q03"
+   ],
+   "a_en": "Small teaching machines are priced like lab instruments. The big research machines are built by large companies and labs and cost far more.",
+   "a_el": "Τα μικρά εκπαιδευτικά μηχανήματα τιμολογούνται σαν εργαστηριακά όργανα. Τα μεγάλα ερευνητικά είναι κατασκευές μεγάλων εταιρειών και εργαστηρίων και κοστίζουν πολύ περισσότερο.",
+   "id": "Q22",
+   "rank": 22
+  },
+  {
+   "group": "use",
+   "q_en": "What is quantum computing used for?",
+   "q_el": "Σε τι χρησιμοποιείται ο κβαντικός υπολογισμός;",
+   "volume": 390,
+   "proxy": "what is quantum computing used for",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q04"
+   ],
+   "a_en": "Today mostly research and teaching. The hoped-for uses are chemistry and materials, some optimisation, and code-breaking.",
+   "a_el": "Σήμερα κυρίως για έρευνα και εκπαίδευση. Οι ελπίδες αφορούν χημεία και υλικά, κάποια βελτιστοποίηση και την παραβίαση κωδίκων.",
+   "id": "Q23",
+   "rank": 23
+  },
+  {
+   "group": "basics",
+   "q_en": "What is quantum teleportation?",
+   "q_el": "Τι είναι η κβαντική τηλεμεταφορά;",
+   "volume": 390,
+   "proxy": "what is quantum teleportation",
+   "evidence": "volume",
+   "volume_el": 30,
+   "cards": [
+    "L404"
+   ],
+   "a_en": "Moving the state of one qubit to another using entanglement plus two ordinary classical bits. Nothing material travels, and nothing is faster than light.",
+   "a_el": "Μεταφορά της κατάστασης ενός qubit σε άλλο με σύμπλεξη και δύο συνηθισμένα bit. Δεν ταξιδεύει ύλη και τίποτα δεν είναι ταχύτερο από το φως.",
+   "id": "Q24",
+   "rank": 24
+  },
+  {
+   "group": "physics",
+   "q_en": "Is entanglement faster than light?",
+   "q_el": "Είναι η σύμπλεξη ταχύτερη από το φως;",
+   "volume": 320,
+   "proxy": "is quantum entanglement faster than light",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q07"
+   ],
+   "a_en": "No. Each result alone is random, so you cannot send a message. The correlation only appears when the two sides compare results the ordinary way.",
+   "a_el": "Όχι. Κάθε αποτέλεσμα μόνο του είναι τυχαίο, άρα δεν στέλνεις μήνυμα. Η συσχέτιση φαίνεται μόνο όταν οι δύο πλευρές συγκρίνουν αποτελέσματα με συνηθισμένο μήνυμα.",
+   "id": "Q25",
+   "rank": 25
+  },
+  {
+   "group": "real",
+   "q_en": "When will quantum computers be available?",
+   "q_el": "Πότε θα έχουμε κβαντικούς υπολογιστές;",
+   "volume": 260,
+   "proxy": "when will quantum computers be available",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q03"
+   ],
+   "a_en": "Small ones are available now, including remote access. A broadly useful, error-corrected one is a goal with many roadmaps but no sure date.",
+   "a_el": "Μικροί υπάρχουν ήδη, και με απομακρυσμένη πρόσβαση. Ένας ευρέως χρήσιμος, με διόρθωση σφαλμάτων, είναι στόχος με πολλούς χάρτες πορείας αλλά χωρίς σίγουρη ημερομηνία.",
+   "id": "Q26",
+   "rank": 26
+  },
+  {
+   "group": "security",
+   "q_en": "What is quantum cryptography?",
+   "q_el": "Τι είναι η κβαντική κρυπτογραφία;",
+   "volume": 260,
+   "proxy": "what is quantum cryptography",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "C07",
+    "Q05"
+   ],
+   "a_en": "Usually quantum key distribution (BB84): two people share a secret key using qubits, and an eavesdropper leaves a detectable trace.",
+   "a_el": "Συνήθως η κβαντική διανομή κλειδιού (BB84): δύο άνθρωποι μοιράζονται μυστικό κλειδί με qubit και όποιος κρυφακούει αφήνει ανιχνεύσιμο ίχνος.",
+   "id": "Q27",
+   "rank": 27
+  },
+  {
+   "group": "use",
+   "q_en": "How fast is a quantum computer?",
+   "q_el": "Πόσο γρήγορος είναι ένας κβαντικός υπολογιστής;",
+   "volume": 260,
+   "proxy": "how fast is a quantum computer",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q04"
+   ],
+   "a_en": "Not faster in general. For a few special problems the number of steps grows much more slowly than on a classical computer.",
+   "a_el": "Όχι γρηγορότερος γενικά. Για λίγα ειδικά προβλήματα, τα βήματα αυξάνονται πολύ πιο αργά απ’ ό,τι σε κλασικό υπολογιστή.",
+   "id": "Q28",
+   "rank": 28
+  },
+  {
+   "group": "physics",
+   "q_en": "Who invented quantum computing?",
+   "q_el": "Ποιος εφηύρε τον κβαντικό υπολογισμό;",
+   "volume": 260,
+   "proxy": "who invented quantum computing",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q02"
+   ],
+   "a_en": "No single inventor: Benioff and Feynman around 1980–81, Deutsch in 1985, Shor's factoring algorithm in 1994, Grover's search in 1996.",
+   "a_el": "Δεν υπάρχει ένας εφευρέτης: Benioff και Feynman γύρω στο 1980–81, Deutsch το 1985, ο αλγόριθμος του Shor το 1994, η αναζήτηση του Grover το 1996.",
+   "id": "Q29",
+   "rank": 29
+  },
+  {
+   "group": "physics",
+   "q_en": "What is decoherence?",
+   "q_el": "Τι είναι η αποσυνοχή;",
+   "volume": 210,
+   "proxy": "what is decoherence",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "N05"
+   ],
+   "a_en": "A qubit leaking its quantum state into its surroundings. It is the main reason quantum computers make errors, and why they must be fast and well isolated.",
+   "a_el": "Η διαρροή της κβαντικής κατάστασης ενός qubit στο περιβάλλον. Είναι ο βασικός λόγος που οι κβαντικοί υπολογιστές κάνουν λάθη και πρέπει να είναι γρήγοροι και καλά απομονωμένοι.",
+   "id": "Q30",
+   "rank": 30
+  },
+  {
+   "group": "security",
+   "q_en": "What is the quantum internet?",
+   "q_el": "Τι είναι το κβαντικό διαδίκτυο;",
+   "volume": 170,
+   "proxy": "what is quantum internet",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "L404",
+    "C07"
+   ],
+   "a_en": "A future network that carries qubits and entanglement between machines. Today there are only early lab and metropolitan-scale demonstrations.",
+   "a_el": "Ένα μελλοντικό δίκτυο που μεταφέρει qubit και σύμπλεξη ανάμεσα σε μηχανήματα. Σήμερα υπάρχουν μόνο πρώιμες επιδείξεις σε εργαστήρια και σε επίπεδο πόλης.",
+   "id": "Q31",
+   "rank": 31
+  },
+  {
+   "group": "start",
+   "q_en": "How do I learn quantum computing?",
+   "q_el": "Πώς μαθαίνω κβαντικό υπολογισμό;",
+   "volume": 140,
+   "proxy": "how to learn quantum computing",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q10",
+    "B11"
+   ],
+   "a_en": "Start with bits, probabilities and a circuit of gates. Run circuits on the simulator, then on the real two-qubit machine here.",
+   "a_el": "Ξεκίνα με bit, πιθανότητες και ένα κύκλωμα πυλών. Τρέξε κυκλώματα στον προσομοιωτή και μετά στο πραγματικό μηχάνημα δύο qubit εδώ.",
+   "id": "Q32",
+   "rank": 32
+  },
+  {
+   "group": "real",
+   "q_en": "What is quantum supremacy (advantage)?",
+   "q_el": "Τι είναι η κβαντική υπεροχή;",
+   "volume": 110,
+   "proxy": "what is quantum supremacy",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q03"
+   ],
+   "a_en": "A quantum machine doing some chosen task that a classical computer cannot match in reasonable time. The tasks so far are special, not everyday jobs.",
+   "a_el": "Ένα κβαντικό μηχάνημα που κάνει κάποια επιλεγμένη εργασία που ο κλασικός δεν προλαβαίνει σε λογικό χρόνο. Οι εργασίες ως τώρα είναι ειδικές, όχι καθημερινές.",
+   "id": "Q33",
+   "rank": 33
+  },
+  {
+   "group": "use",
+   "q_en": "What are some examples of quantum computing?",
+   "q_el": "Ποια είναι παραδείγματα κβαντικού υπολογισμού;",
+   "volume": 110,
+   "proxy": "quantum computing examples",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q04",
+    "C02"
+   ],
+   "a_en": "Grover's search among 4 items in one query, Deutsch's constant-or-balanced test, BB84 key sharing. You can run them on the simulator and the two-qubit machine here.",
+   "a_el": "Η αναζήτηση Grover σε 4 στοιχεία με ένα ερώτημα, το τεστ Deutsch, η διανομή κλειδιού BB84. Μπορείς να τα τρέξεις στον προσομοιωτή και στο μηχάνημα δύο qubit εδώ.",
+   "id": "Q34",
+   "rank": 34
+  },
+  {
+   "group": "basics",
+   "q_en": "How is a quantum computer different from a classical one?",
+   "q_el": "Σε τι διαφέρει από έναν κλασικό υπολογιστή;",
+   "volume": 50,
+   "proxy": "quantum computer vs classical computer",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "B10",
+    "Q01"
+   ],
+   "a_en": "A bit is 0 or 1. A qubit can also be in a superposition, and qubits can be entangled; but you still read out plain 0s and 1s.",
+   "a_el": "Το bit είναι 0 ή 1. Το qubit μπορεί να είναι και σε υπέρθεση και τα qubit να συμπλέκονται· αλλά στο τέλος διαβάζεις συνηθισμένα 0 και 1.",
+   "id": "Q35",
+   "rank": 35
+  },
+  {
+   "group": "money",
+   "q_en": "Is quantum computing all hype?",
+   "q_el": "Είναι όλα διαφήμιση;",
+   "volume": 50,
+   "proxy": "quantum computing hype",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q09",
+    "Q03"
+   ],
+   "a_en": "Real physics, real machines, but also real exaggeration. Check the qubit quality, whether errors are corrected, and whether anyone independent verified the claim.",
+   "a_el": "Πραγματική φυσική, πραγματικά μηχανήματα, αλλά και πραγματική υπερβολή. Έλεγξε την ποιότητα των qubit, αν διορθώνονται τα λάθη και αν το επαλήθευσε κάποιος ανεξάρτητος.",
+   "id": "Q36",
+   "rank": 36
+  },
+  {
+   "group": "start",
+   "q_en": "Can I use a quantum computer myself?",
+   "q_el": "Μπορώ να χρησιμοποιήσω κβαντικό υπολογιστή μόνος μου;",
+   "volume": 20,
+   "proxy": "quantum computer at home",
+   "evidence": "volume",
+   "volume_el": null,
+   "cards": [
+    "Q10",
+    "N08"
+   ],
+   "a_en": "Yes. Build a circuit here, test it on the simulator, then run it on the real two-qubit NMR machine in the lab.",
+   "a_el": "Ναι. Φτιάξε ένα κύκλωμα εδώ, δοκίμασέ το στον προσομοιωτή και μετά τρέξε το στο πραγματικό μηχάνημα NMR δύο qubit του εργαστηρίου.",
+   "id": "Q37",
+   "rank": 37
+  },
+  {
+   "group": "real",
+   "q_en": "How powerful is 50 qubits?",
+   "q_el": "Πόσο ισχυρά είναι τα 50 qubit;",
+   "volume": null,
+   "proxy": "what is a qubit (People also ask)",
+   "evidence": "paa",
+   "volume_el": null,
+   "cards": [
+    "Q03"
+   ],
+   "a_en": "50 perfect qubits describe about a quadrillion amplitudes, at the edge of what a supercomputer can simulate. Noisy ones do much less. Quality counts, not just number.",
+   "a_el": "50 τέλεια qubit περιγράφουν περίπου ένα εκατομμύριο δισεκατομμύρια πλάτη, στο όριο όσων προσομοιώνει ένας υπερυπολογιστής. Τα θορυβώδη κάνουν πολύ λιγότερα. Μετρά η ποιότητα, όχι μόνο ο αριθμός.",
+   "id": "Q38",
+   "rank": 38
+  },
+  {
+   "group": "real",
+   "q_en": "How many qubits exist today?",
+   "q_el": "Πόσα qubit υπάρχουν σήμερα;",
+   "volume": null,
+   "proxy": "what is a qubit (People also ask)",
+   "evidence": "paa",
+   "volume_el": null,
+   "cards": [
+    "Q03"
+   ],
+   "a_en": "The largest machines have over a thousand physical qubits, but they are noisy. The number of reliable, error-corrected qubits is far smaller.",
+   "a_el": "Τα μεγαλύτερα μηχανήματα έχουν πάνω από χίλια φυσικά qubit, αλλά θορυβώδη. Τα αξιόπιστα qubit με διόρθωση σφαλμάτων είναι πολύ λιγότερα.",
+   "id": "Q39",
+   "rank": 39
+  },
+  {
+   "group": "basics",
+   "q_en": "Is a qubit an atom?",
+   "q_el": "Είναι το qubit ένα άτομο;",
+   "volume": null,
+   "proxy": "what is a qubit (People also ask)",
+   "evidence": "paa",
+   "volume_el": null,
+   "cards": [
+    "N01"
+   ],
+   "a_en": "It can be: an atom, an ion, a nucleus, a photon or a tiny circuit. 'Qubit' names the role, not the object. Ours are the spins of two nuclei in one molecule.",
+   "a_el": "Μπορεί: άτομο, ιόν, πυρήνας, φωτόνιο ή μικροσκοπικό κύκλωμα. Το «qubit» ονομάζει τον ρόλο, όχι το αντικείμενο. Τα δικά μας είναι τα spin δύο πυρήνων σε ένα μόριο.",
+   "id": "Q40",
+   "rank": 40
+  },
+  {
+   "group": "real",
+   "q_en": "Why do quantum computers need to be so cold?",
+   "q_el": "Γιατί οι κβαντικοί υπολογιστές χρειάζονται τόσο ψύχος;",
+   "volume": null,
+   "proxy": "FAQ pages",
+   "evidence": "faq",
+   "volume_el": null,
+   "cards": [
+    "Q03",
+    "N05"
+   ],
+   "a_en": "Superconducting qubits are easily disturbed by heat, so they run close to absolute zero. Our NMR machine works at room temperature.",
+   "a_el": "Τα υπεραγώγιμα qubit διαταράσσονται εύκολα από τη θερμότητα, γι’ αυτό δουλεύουν κοντά στο απόλυτο μηδέν. Το δικό μας NMR δουλεύει σε θερμοκρασία δωματίου.",
+   "id": "Q41",
+   "rank": 41
+  },
+  {
+   "group": "security",
+   "q_en": "Can quantum computers crack AES-256?",
+   "q_el": "Μπορούν οι κβαντικοί υπολογιστές να σπάσουν το AES-256;",
+   "volume": null,
+   "proxy": "will quantum computers break encryption (People also ask)",
+   "evidence": "paa",
+   "volume_el": null,
+   "cards": [
+    "Q05"
+   ],
+   "a_en": "Not in practice: Grover's search only halves the key bits, leaving about 128 bits of strength, which is still considered safe.",
+   "a_el": "Όχι στην πράξη: ο Grover μειώνει στα μισά τα bit του κλειδιού, μένουν περίπου 128 bit ισχύος, που θεωρούνται ακόμα ασφαλή.",
+   "id": "Q42",
+   "rank": 42
+  },
+  {
+   "group": "security",
+   "q_en": "Can quantum computers break Bitcoin?",
+   "q_el": "Μπορούν οι κβαντικοί υπολογιστές να σπάσουν το Bitcoin;",
+   "volume": null,
+   "proxy": "will quantum computers break encryption (related searches)",
+   "evidence": "paa",
+   "volume_el": null,
+   "cards": [
+    "Q05",
+    "L403"
+   ],
+   "a_en": "In principle Shor's algorithm could forge its signatures, but that needs a machine that does not exist. The world is already preparing post-quantum signatures.",
+   "a_el": "Θεωρητικά ο Shor θα μπορούσε να πλαστογραφήσει τις υπογραφές του, αλλά χρειάζεται μηχάνημα που δεν υπάρχει. Ήδη προετοιμάζονται μετα-κβαντικές υπογραφές.",
+   "id": "Q43",
+   "rank": 43
+  },
+  {
+   "group": "security",
+   "q_en": "What is the dark side of quantum computing?",
+   "q_el": "Ποια είναι η σκοτεινή πλευρά του κβαντικού υπολογισμού;",
+   "volume": null,
+   "proxy": "what is quantum computing (People also ask)",
+   "evidence": "paa",
+   "volume_el": null,
+   "cards": [
+    "Q05"
+   ],
+   "a_en": "Mainly breaking today's public-key encryption, and 'harvest now, decrypt later': stealing encrypted data now to open it once machines exist.",
+   "a_el": "Κυρίως η παραβίαση της σημερινής κρυπτογράφησης δημόσιου κλειδιού και το «κλέψε τώρα, άνοιξε αργότερα»: αποθήκευση κρυπτογραφημένων δεδομένων για να ανοιχτούν όταν υπάρξουν τα μηχανήματα.",
+   "id": "Q44",
+   "rank": 44
+  },
+  {
+   "group": "physics",
+   "q_en": "Can two people be quantum entangled?",
+   "q_el": "Μπορούν δύο άνθρωποι να συμπλεχθούν;",
+   "volume": null,
+   "proxy": "quantum entanglement explained (People also ask)",
+   "evidence": "paa",
+   "volume_el": null,
+   "cards": [
+    "Q07"
+   ],
+   "a_en": "Not in any way that lasts. Large, warm systems lose entanglement to their surroundings at once. It works for single atoms, photons and nuclei.",
+   "a_el": "Όχι με τρόπο που να διαρκεί. Τα μεγάλα, ζεστά συστήματα χάνουν τη σύμπλεξη στο περιβάλλον αμέσως. Δουλεύει για μεμονωμένα άτομα, φωτόνια και πυρήνες.",
+   "id": "Q45",
+   "rank": 45
+  },
+  {
+   "group": "physics",
+   "q_en": "Do entangled particles stay entangled forever?",
+   "q_el": "Μένουν τα συμπλεγμένα σωματίδια συμπλεγμένα για πάντα;",
+   "volume": null,
+   "proxy": "quantum entanglement explained (People also ask)",
+   "evidence": "paa",
+   "volume_el": null,
+   "cards": [
+    "Q07",
+    "N05"
+   ],
+   "a_en": "No. Noise from the surroundings erases entanglement. In our machine the phase is lost within about a tenth of a second.",
+   "a_el": "Όχι. Ο θόρυβος του περιβάλλοντος τη σβήνει. Στο μηχάνημά μας η φάση χάνεται μέσα σε περίπου ένα δέκατο του δευτερολέπτου.",
+   "id": "Q46",
+   "rank": 46
+  },
+  {
+   "group": "physics",
+   "q_en": "Can something be in two places at once?",
+   "q_el": "Μπορεί κάτι να είναι σε δύο μέρη ταυτόχρονα;",
+   "volume": null,
+   "proxy": "quantum superposition explained (People also ask)",
+   "evidence": "paa",
+   "volume_el": null,
+   "cards": [
+    "Q06",
+    "B00"
+   ],
+   "a_en": "For single atoms and photons, a state can have no single definite place until measured. For everyday objects it never shows, because the surroundings 'measure' it constantly.",
+   "a_el": "Για μεμονωμένα άτομα και φωτόνια, η κατάσταση μπορεί να μην έχει οριστική θέση μέχρι τη μέτρηση. Για καθημερινά αντικείμενα δεν φαίνεται ποτέ, γιατί το περιβάλλον τα «μετρά» συνεχώς.",
+   "id": "Q47",
+   "rank": 47
+  },
+  {
+   "group": "use",
+   "q_en": "What is a real-life example of quantum computing?",
+   "q_el": "Ποιο είναι ένα παράδειγμα από την πραγματική ζωή;",
+   "volume": null,
+   "proxy": "what is quantum computing (People also ask)",
+   "evidence": "paa",
+   "volume_el": null,
+   "cards": [
+    "Q04"
+   ],
+   "a_en": "Today: research on molecules for drugs and batteries, test runs of small algorithms, and teaching machines like ours. Everyday products do not use it yet.",
+   "a_el": "Σήμερα: έρευνα σε μόρια για φάρμακα και μπαταρίες, δοκιμές μικρών αλγορίθμων και εκπαιδευτικά μηχανήματα όπως το δικό μας. Προϊόντα καθημερινής χρήσης δεν το χρησιμοποιούν ακόμα.",
+   "id": "Q48",
+   "rank": 48
+  }
+ ]
+}

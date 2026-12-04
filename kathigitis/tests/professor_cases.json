@@ -1,0 +1,237 @@
+[
+ {
+  "q": "Τι σημαίνει ότι ένα qubit είναι και 0 και 1;",
+  "level": "basic",
+  "cards": [
+   "B00"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "Πώς αναποδογυρίζω ένα qubit με την πύλη X;",
+  "level": "basic",
+  "cards": [
+   "B07"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "Θέλω να φτιάξω μια κατάσταση Bell",
+  "level": "basic",
+  "cards": [
+   "B01"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "Πώς ξεχωρίζω τη σύμπλεξη από ένα κλασικό μείγμα;",
+  "level": "basic",
+  "cards": [
+   "E01"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "Η πύλη Z δεν αλλάζει τίποτα; Πώς βλέπω τη φάση;",
+  "level": "basic",
+  "cards": [
+   "P01"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "Εξήγησε τον αλγόριθμο Deutsch με το μαντείο και την επιστροφή φάσης",
+  "level": "advanced",
+  "cards": [
+   "C01"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "Ποια είναι η πιστότητα της αναζήτησης Grover στο Gemini;",
+  "level": "advanced",
+  "cards": [
+   "C02"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "Τι είναι η ψευδοκαθαρή κατάσταση και ο πίνακας πυκνότητας;",
+  "level": "advanced",
+  "cards": [
+   "N03"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin"
+  ]
+ },
+ {
+  "q": "Μπορώ να τρέξω Toffoli με τρία qubit στο μηχάνημα;",
+  "level": "basic",
+  "cards": [
+   "L401"
+  ],
+  "engines": [
+   "aer"
+  ]
+ },
+ {
+  "q": "Πόσους παλμούς κοστίζει μια SWAP και πόσο πέφτει η πιστότητα;",
+  "level": "advanced",
+  "cards": [
+   "B05"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "What is superposition? Explain it like a coin.",
+  "level": "basic",
+  "cards": [
+   "B00"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "Which qubit comes first, the 1H or the 31P?",
+  "level": "basic",
+  "cards": [
+   "B07"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "How do I entangle two qubits?",
+  "level": "basic",
+  "cards": [
+   "B01"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "How can I prove it is not a classical mixture? Show the density matrix.",
+  "level": "advanced",
+  "cards": [
+   "E01"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "Show me phase kickback with Z and CZ",
+  "level": "advanced",
+  "cards": [
+   "P03"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "Is my function constant or balanced? Use the Deutsch algorithm.",
+  "level": "basic",
+  "cards": [
+   "C01"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "Run Grover search for a target in a database of four",
+  "level": "basic",
+  "cards": [
+   "C02"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ },
+ {
+  "q": "How does a nucleus spin become a qubit, and what limits T2 decoherence?",
+  "level": "advanced",
+  "cards": [
+   "N01",
+   "N05"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin"
+  ]
+ },
+ {
+  "q": "Can I make a 3-qubit GHZ state on the machine?",
+  "level": "basic",
+  "cards": [
+   "L401"
+  ],
+  "engines": [
+   "aer"
+  ]
+ },
+ {
+  "q": "What is the fidelity cost of a SWAP in pulses?",
+  "level": "advanced",
+  "cards": [
+   "B05"
+  ],
+  "engines": [
+   "aer",
+   "nmr_twin",
+   "spinq"
+  ]
+ }
+]
